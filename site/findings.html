@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Findings — SleepGap</title>
+  <meta name="description" content="What a decade of CDC sleep data and state laws show about workers' sleep.">
+  <script>(function(){var t;try{t=localStorage.getItem('wyws-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/1.webp">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a href="index.html" class="site-title">SleepGap</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="findings.html" class="nav-item" aria-current="page"><span class="nav-word">Findings</span>,</a>
+      <a href="methodology.html" class="nav-item"><span class="nav-word">Methodology</span>,</a>
+      <a href="glossary.html" class="nav-item"><span class="nav-word">Glossary</span>,</a>
+      <a href="sources.html" class="nav-item"><span class="nav-word">Sources</span></a>
+      <a href="chat.html" class="nav-item nav-chat"><span class="nav-word">Chat</span></a>
+      <button type="button" class="theme-toggle" aria-label="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- head + 01 -->
+    <section class="band band-paper" aria-labelledby="page-title">
+      <img src="img/1.webp" alt="" class="section-moon" style="right:40px;top:50px;width:170px;height:140px">
+      <div class="col-paper page-head" data-play="load">
+        <h1 class="section-heading" id="page-title">
+          <span class="reveal-mask"><span class="reveal-inner">What does</span></span>
+          <span class="reveal-mask"><span class="reveal-inner">the data say?</span></span>
+        </h1>
+        <p class="page-intro fade-up">Eight things we found, from workers’ sleep to what statehouses pass.</p>
+        <nav class="jump-nav fade-up" aria-label="Sections on this page">
+          <a href="#gap">The gap</a><a href="#each">One law at a time</a><a href="#who">Who</a><a href="#exception">The exception</a>
+          <a href="#salt">Grain of salt</a><a href="#politics">Red and blue</a><a href="#statehouses">Statehouses</a><a href="#everything">Everything else</a>
+        </nav>
+      </div>
+
+      <div class="col-paper f-section" id="gap" style="padding-top:20px" data-play="scroll">
+        <div class="draw-rule"></div>
+        <p class="kicker" style="margin-top:24px">01 · the gap</p>
+        <p class="statement">Workers slept less everywhere, but <span class="hl-line">the drop was twice as big</span> <span class="hl-line">where labor protections are thin.</span></p>
+        <div class="callouts fade-up">
+          <div><div class="callout-num" style="color:var(--c-none)">+3.2 pts</div><div class="callout-label"><span class="key" style="background:var(--c-none)"></span>No protections (18 states)</div></div>
+          <div><div class="callout-num" style="color:var(--c-strong)">+1.5 pts</div><div class="callout-label"><span class="key" style="background:var(--c-strong)"></span>3–4 protections (14 states)</div></div>
+        </div>
+        <div class="chart-wrap fade-up">
+          <p class="chart-title">Share of wage workers sleeping under 7 hours</p>
+          <p class="chart-sub">adjusted for age, sex, race, education and income · states grouped by protections in 2022</p>
+          <div class="chart" id="c-gap"></div>
+        </div>
+        <p class="f-note">The four protections: paid sick leave, paid family leave, a minimum wage at least $1 above the federal $7.25, and no right-to-work law.</p>
+        <p class="f-small">Change compares the average of 2013 and 2014 with 2022. The CDC didn’t ask about sleep in 2015, 2017, 2019 or 2021, so the lines skip those years.</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="band band-dark f-section" id="each" data-play="scroll">
+      <img src="img/2.webp" alt="" class="section-moon">
+      <div class="col-dark">
+        <p class="kicker">02 · one law at a time</p>
+        <p class="statement">Within a state, each added protection went with <span class="hl-line">about 0.8 points less</span> short sleep for workers.</p>
+        <div class="chart-wrap fade-up">
+          <p class="chart-title">Change in short sleep for each added protection</p>
+          <p class="chart-sub">same state, over time · dots = estimate, lines = 95% range</p>
+          <div class="chart" id="c-each"></div>
+        </div>
+        <p class="f-note">Retirees are our check group. They mostly don’t work, so labor laws shouldn’t touch their sleep, and their change is smaller and could be chance. That points to work as the link.</p>
+        <p class="f-small">Paid sick leave on its own showed the largest link: −1.5 points for wage workers.</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="band band-paper f-section" id="who" data-play="scroll">
+      <img src="img/3.webp" alt="" class="section-moon">
+      <div class="col-paper">
+        <p class="kicker">03 · who</p>
+        <p class="statement">The link is strongest for workers with <span class="hl-line">the least cushion.</span></p>
+        <div class="chart-wrap fade-up">
+          <p class="chart-title">Change in short sleep for each added protection, by type of worker</p>
+          <p class="chart-sub">wage workers only · dots = estimate, lines = 95% range</p>
+          <div class="chart" id="c-who"></div>
+        </div>
+        <p class="f-note">Uninsured, Hispanic, lower-income and non-college workers show the biggest links. Black workers (orange) are the exception.</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="band band-dark f-section" id="exception" data-play="scroll">
+      <div class="col-dark">
+        <p class="kicker">04 · the exception</p>
+        <p class="statement">For Black workers, <span class="hl-line">no gap opened up.</span></p>
+        <div class="chart-wrap fade-up">
+          <p class="chart-title">How much short sleep rose among wage workers</p>
+          <p class="chart-sub">change from 2013–14 to 2018–22, by state group</p>
+          <div class="chart" id="c-exception"></div>
+        </div>
+        <p class="f-note">Black workers’ short sleep rose about the same in both kinds of states. Research on sleep equity ties Black Americans’ shorter sleep to stress and discrimination, which these four laws don’t address.</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="band band-paper f-section" id="salt" data-play="scroll">
+      <img src="img/4.webp" alt="" class="section-moon">
+      <div class="col-paper">
+        <p class="kicker">05 · grain of salt</p>
+        <p class="statement">This is <span class="hl-line">a link, not proof.</span></p>
+        <ul class="caveat-list">
+          <li class="fade-up"><span class="mono">01</span><span>In some states, short sleep was already falling one or two surveys <em>before</em> their laws started.</span></li>
+          <li class="fade-up"><span class="mono">02</span><span>If each state gets its own long-run trend, the link disappears.</span></li>
+          <li class="fade-up"><span class="mono">03</span><span>2020 was odd: short sleep dipped, most in high-protection states, maybe from remote work. The gap was already there in 2018, though.</span></li>
+          <li class="fade-up"><span class="mono">04</span><span>States that pass labor laws differ in many other ways. We can’t rule all of them out.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="band band-dark f-section" id="politics" data-play="scroll">
+      <img src="img/1.webp" alt="" class="section-moon">
+      <div class="col-dark">
+        <p class="kicker">06 · red and blue</p>
+        <p class="statement">Worker sleep got worse <span class="hl-line">fastest in redder states.</span></p>
+        <div class="chart-wrap fade-up">
+          <p class="chart-title">Each dot is a state</p>
+          <p class="chart-sub" id="r-note">dashed line = overall trend</p>
+          <div class="chart" id="c-politics"></div>
+        </div>
+        <p class="f-note">How a state votes doesn’t predict how much its people sleep overall. It does predict which way worker sleep moved: South Dakota (+6.9), Tennessee (+6.4) and Kansas (+5.4) got worse, while Massachusetts (−1.6) improved.</p>
+        <p class="f-small">Blue = under 45% Republican in 2020, Purple = 45–55%, Red = over 55%.</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="band band-paper f-section" id="statehouses" data-play="scroll">
+      <img src="img/3.webp" alt="" class="section-moon">
+      <div class="col-paper">
+        <p class="kicker">07 · statehouses</p>
+        <p class="statement">Blue states treat sleep as <span class="hl-line">a work issue.</span> Red states treat it as <span class="hl-line">a clock issue.</span></p>
+        <div class="chart-wrap fade-up">
+          <p class="chart-title">Sleep bills, per 10,000 bills introduced</p>
+          <p class="chart-sub">1,104 state bills about sleep, 2011–2023</p>
+          <div class="chart" id="c-per10k"></div>
+        </div>
+        <div class="two-col">
+          <div class="chart-wrap fade-up">
+            <p class="chart-title">Work-hour laws actually passed</p>
+            <p class="chart-sub">101 hand-checked sleep laws</p>
+            <div class="chart" id="c-workdir"></div>
+          </div>
+          <div class="chart-wrap fade-up">
+            <p class="chart-title">Daylight saving bills each year</p>
+            <p class="chart-sub">all states</p>
+            <div class="chart" id="c-dst"></div>
+          </div>
+        </div>
+        <p class="f-note">Most daylight saving laws say “permanent daylight time, if Congress allows.” Sleep doctors (the AASM) recommend permanent <em>standard</em> time instead.</p>
+        <p class="kicker" style="margin-top:40px">a few real examples</p>
+        <ul class="bill-list" id="bill-examples"></ul>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="band band-dark f-section" id="everything" data-play="scroll">
+      <div class="col-dark">
+        <p class="kicker">08 · everything else</p>
+        <p class="statement">Of 261,372 enacted bills, red states pass more <span class="hl-line">tax and budget</span> laws; blue states more on <span class="hl-line">labor, housing and families.</span></p>
+        <div class="chart-wrap fade-up">
+          <p class="chart-title">Share of each state’s enacted bills, by topic</p>
+          <p class="chart-sub">average state, 2011–2023 · topics sorted by a machine-learning model</p>
+          <div class="chart" id="c-topics"></div>
+        </div>
+        <p class="f-note">No topic’s share predicted a state’s sleep changes. The mix of laws differs by party; on its own it doesn’t explain sleep.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band band-paper site-footer" data-play="scroll">
+    <div class="col-dark footer-inner">
+      <img src="img/4.webp" alt="" class="footer-moon">
+      <p class="next-label">next</p>
+      <a href="methodology.html" class="next-link"><span class="reveal-mask"><span class="reveal-inner">How we did it</span></span> <span class="arrow" aria-hidden="true">→</span></a>
+      <div class="footer-bottom">
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a><a href="findings.html">Findings</a><a href="methodology.html">Methodology</a>
+          <a href="glossary.html">Glossary</a><a href="sources.html">Sources</a><a href="chat.html">Chat</a>
+        </nav>
+        <span class="footer-meta">SleepGap · NYU · CAMS-UA 170 While You Were Sleeping · Fall 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="data/charts.js"></script>
+  <script>
+  (function () {
+    const D = window.CHART_DATA, C = window.WYWSCharts;
+    const years = [2013, 2014, 2016, 2018, 2020, 2022];
+    const toPts = o => years.map(y => [y, o[y]]);
+    const LEAN = { Blue: 'var(--c-blue)', Purple: 'var(--c-purple)', Red: 'var(--c-red)' };
+
+    // 01 gap
+    C.line(document.getElementById('c-gap'), {
+      title: 'Short sleep among wage workers by state group',
+      xLabel: 'Survey year', yLabel: 'Wage workers sleeping < 7 h (%)', ySuffix: '%',
+      yMin: 31, yMax: 39, xTicks: years,
+      bands: [{ from: 2019.6, to: 2020.4, label: 'COVID' }],
+      series: [
+        { name: '1 protection', label: '1 protection', color: 'var(--c-mid)', points: toPts(D.workers_adj['1']) },
+        { name: '2 protections', label: '2 protections', color: 'var(--c-mid)', points: toPts(D.workers_adj['2']) },
+        { name: 'No protections', label: 'None', color: 'var(--c-none)', points: toPts(D.workers_adj.none), emphasis: true },
+        { name: '3–4 protections', label: '3–4 protections', color: 'var(--c-strong)', points: toPts(D.workers_adj.strong), emphasis: true },
+      ],
+    });
+
+    // 02 each protection
+    const ci = r => ({ lo: +(r.coef - 1.96 * r.se).toFixed(2), hi: +(r.coef + 1.96 * r.se).toFixed(2) });
+    const order = ['Wage employees', 'Low-income wage employees', 'All adults', 'Retirees (check group)'];
+    C.dots(document.getElementById('c-each'), {
+      xLabel: 'Change in short sleep per added protection (percentage points)', yLabel: 'Group',
+      rows: order.map(g => D.twfe.find(r => r.group === g)).map(r => ({
+        label: r.group, value: r.coef, ...ci(r), muted: r.group.startsWith('Retirees'), hollow: r.group.startsWith('Retirees'),
+        note: r.group.startsWith('Retirees') ? 'could be chance' : 'unlikely to be chance',
+      })),
+    });
+
+    // 03 who
+    const pick = [['all wage employees', 'All wage workers'], ['uninsured', 'Uninsured'], ['Hispanic', 'Hispanic'], ['men', 'Men'],
+      ['low income (<$35k)', 'Income under $35k'], ['no college degree', 'No college degree'], ['renters', 'Renters'],
+      ['White', 'White'], ['women', 'Women'], ['college grad', 'College grads'], ['Black', 'Black']];
+    C.dots(document.getElementById('c-who'), {
+      xLabel: 'Change in short sleep per added protection (percentage points)', yLabel: 'Workers who are…',
+      rows: pick.map(([k, lab]) => { const r = D.subgroups.find(x => x.group === k); return {
+        label: lab, value: r.coef, ...ci(r), color: k === 'Black' ? 'var(--c-none)' : (k === 'all wage employees' ? 'var(--band-ink)' : undefined),
+        note: `${r.N.toLocaleString()} survey answers` }; }),
+    });
+
+    // 04 exception
+    const ex = [['all wage employees', 'All wage workers'], ['White', 'White'], ['Hispanic', 'Hispanic'], ['Black', 'Black']];
+    C.bars(document.getElementById('c-exception'), {
+      xLabel: 'Wage workers', yLabel: 'Rise in short sleep (percentage points)', valueLabels: true, yMax: 5,
+      categories: ex.map(e => e[1]),
+      series: [
+        { name: 'No protections', color: 'var(--c-none)', values: ex.map(([k]) => D.subgroups.find(x => x.group === k).chg_none) },
+        { name: '3–4 protections', color: 'var(--c-strong)', values: ex.map(([k]) => D.subgroups.find(x => x.group === k).chg_strong) },
+      ],
+    });
+
+    // 06 politics
+    const pts = D.scatter.map(p => ({ x: p.rep, y: p.change, short: p.state, color: LEAN[D.lean[p.state]] || 'var(--c-mid)',
+      tip: `<b>${p.state}</b> · ${D.lean[p.state]}<br>Republican share 2020: ${p.rep}%<br>Change in worker short sleep: ${p.change > 0 ? '+' : ''}${p.change} pts<br>Protections in 2022: ${p.labor22} of 4` }));
+    const xs = pts.map(p => p.x), ys = pts.map(p => p.y), n = xs.length;
+    const mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
+    let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; });
+    document.getElementById('r-note').textContent = `dashed line = overall trend · correlation r = +${(sxy / Math.sqrt(sxx * syy)).toFixed(2)}`;
+    C.scatter(document.getElementById('c-politics'), {
+      points: pts, fit: true, signed: true, xSuffix: '%', height: 440,
+      xLabel: 'Republican share of the 2020 presidential vote (%)', yLabel: 'Change in worker short sleep, 2013–14 to 2018–22 (pts)',
+      legendItems: [{ name: 'Blue', color: LEAN.Blue }, { name: 'Purple', color: LEAN.Purple }, { name: 'Red', color: LEAN.Red }],
+    });
+
+    // 07 statehouses
+    const cats = ['Work hours & fatigue', 'Daylight saving / clock time', 'Infant safe sleep', 'Sleep health & disorders', 'School start times', 'Sleeping in public / camping'];
+    const short = { 'Work hours & fatigue': 'Work hours', 'Daylight saving / clock time': 'Daylight saving', 'Infant safe sleep': 'Infant safe sleep',
+      'Sleep health & disorders': 'Sleep health', 'School start times': 'School start times', 'Sleeping in public / camping': 'Sleeping in public' };
+    C.bars(document.getElementById('c-per10k'), {
+      xLabel: 'Type of sleep bill', yLabel: 'Bills per 10,000 introduced', valueLabels: true,
+      categories: cats.map(c => short[c]),
+      series: ['Blue', 'Purple', 'Red'].map(l => ({ name: l + ' states', color: LEAN[l], values: cats.map(c => D.per10k[c][l]) })),
+    });
+    C.bars(document.getElementById('c-workdir'), {
+      xLabel: 'What the law does', yLabel: 'Laws enacted, 2011–2023', valueLabels: true, valueDecimals: 0, yDecimals: 0, height: 300,
+      categories: ['Protect workers', 'Loosen limits'],
+      series: ['Blue', 'Purple', 'Red'].map(l => ({ name: l, color: LEAN[l], values: [D.work_dir.protects[l], D.work_dir.loosens[l]] })),
+    });
+    const dy = Object.keys(D.dst_by_year).map(Number).sort();
+    C.bars(document.getElementById('c-dst'), {
+      xLabel: 'Year', yLabel: 'Bills introduced', rotate: true, yDecimals: 0, valueDecimals: 0, height: 300,
+      categories: dy.map(String), series: [{ name: 'Daylight saving bills', color: 'var(--c-purple)', values: dy.map(y => D.dst_by_year[y]) }],
+    });
+    const ul = document.getElementById('bill-examples');
+    ['CO HB1401', 'NY S06578', 'OR SB1513', 'WI SB669', 'AL HB298'].forEach(key => {
+      const [st, num] = key.split(' ');
+      const b = D.examples.find(e => e.state === st && e.bill_number === num); if (!b) return;
+      const li = document.createElement('li');
+      const t = b.title.length > 120 ? b.title.slice(0, 117) + '…' : b.title;
+      li.innerHTML = `<span class="mono">${b.state} ${b.bill_number} · ${b.year}<br>${b.work_direction === 'protects' ? 'protects' : 'loosens'}</span><a href="${b.url}" target="_blank" rel="noopener noreferrer"></a>`;
+      li.querySelector('a').textContent = t;
+      ul.appendChild(li);
+    });
+
+    // 08 topics
+    const tsel = ['Taxes & budget', 'Health', 'Families & social services', 'Housing & property', 'Labor & employment'];
+    C.bars(document.getElementById('c-topics'), {
+      xLabel: 'Bill topic', yLabel: 'Share of enacted bills (%)', ySuffix: '%', valueLabels: true,
+      categories: tsel, series: ['Blue', 'Purple', 'Red'].map(l => ({ name: l + ' states', color: LEAN[l], values: tsel.map(t => D.topics.find(x => x.topic === t)[l]) })),
+    });
+  })();
+  </script>
+</body>
+</html>

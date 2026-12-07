@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask the data — SleepGap</title>
+  <meta name="description" content="Ask questions about our sleep and state-policy data.">
+  <script>(function(){var t;try{t=localStorage.getItem('wyws-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/1.webp">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a href="index.html" class="site-title">SleepGap</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="findings.html" class="nav-item"><span class="nav-word">Findings</span>,</a>
+      <a href="methodology.html" class="nav-item"><span class="nav-word">Methodology</span>,</a>
+      <a href="glossary.html" class="nav-item"><span class="nav-word">Glossary</span>,</a>
+      <a href="sources.html" class="nav-item"><span class="nav-word">Sources</span></a>
+      <a href="chat.html" class="nav-item nav-chat" aria-current="page"><span class="nav-word">Chat</span></a>
+      <button type="button" class="theme-toggle" aria-label="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="band band-paper chat-page">
+    <aside class="chat-side" data-play="load">
+      <h1><span class="reveal-mask"><span class="reveal-inner"><span class="hl-line" data-delay="500">Ask the data</span></span></span></h1>
+      <p class="fade-up">Ask about sleep in any state, the four labor laws, or the bills states passed. Answers come only from this project’s data.</p>
+      <ul class="chat-rules fade-up">
+        <li>Answers show links, not proof of cause.</li>
+        <li>Only questions about this project’s data.</li>
+        <li>300 questions a day for the whole site.</li>
+        <li>Your conversation isn’t saved.</li>
+      </ul>
+      <img src="img/3.webp" alt="" class="fade-up">
+    </aside>
+
+    <section class="chat-main" aria-label="Chat">
+      <div class="chat-messages" id="chat-messages" aria-live="polite">
+        <div class="chat-msg">
+          <span class="chat-msg-label">notebook</span>
+          <p>Hi! I know the CDC sleep survey (2.64 million adults, 2013–2022), each state’s labor laws, and 1.27 million state bills. Try a question below, or ask your own.</p>
+        </div>
+      </div>
+      <div class="chat-prompts" id="chat-prompts">
+        <button type="button" class="chat-prompt-btn">How did worker short sleep change in Texas vs. California?</button>
+        <button type="button" class="chat-prompt-btn">Chart short sleep for wage workers vs retirees, 2013–2022</button>
+        <button type="button" class="chat-prompt-btn">Show me nurse overtime laws that passed</button>
+        <button type="button" class="chat-prompt-btn">Which states got the worst?</button>
+        <button type="button" class="chat-prompt-btn">Is this proof labor laws help sleep?</button>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <label for="chat-input" class="sr-only">Your question</label>
+        <input type="text" class="chat-input" id="chat-input" placeholder="Ask a question…" autocomplete="off" maxlength="800">
+        <button type="submit" class="chat-submit" id="chat-submit">Send</button>
+      </form>
+      <p class="chat-foot" id="chat-foot">powered by Claude · answers can be wrong, so check the Findings page</p>
+    </section>
+  </main>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/charts.js"></script>
+  <script>
+  (function () {
+    const box = document.getElementById('chat-messages');
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('chat-input');
+    const send = document.getElementById('chat-submit');
+    const foot = document.getElementById('chat-foot');
+    const history = [];   // kept only in this tab; never stored
+    let busy = false;
+
+    function esc(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function inline(s) {
+      return esc(s)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    }
+    function md(text) {
+      const lines = text.replace(/\r/g, '').split('\n');
+      let out = '', list = null, table = [];
+      const flushList = () => { if (list) { out += `</${list}>`; list = null; } };
+      const flushTable = () => {
+        if (!table.length) return;
+        const rows = table.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r)).map(r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim())));
+        out += '<table><thead><tr>' + rows[0].map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>' +
+          rows.slice(1).map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+        table = [];
+      };
+      lines.forEach(l => {
+        if (/^\s*\|.*\|\s*$/.test(l)) { flushList(); table.push(l); return; }
+        flushTable();
+        const ul = l.match(/^\s*[-*•]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/);
+        if (ul || ol) {
+          const kind = ul ? 'ul' : 'ol';
+          if (list !== kind) { flushList(); out += `<${kind}>`; list = kind; }
+          out += `<li>${inline((ul || ol)[1])}</li>`; return;
+        }
+        flushList();
+        if (l.trim()) out += `<p>${inline(l.replace(/^#+\s*/, ''))}</p>`;
+      });
+      flushList(); flushTable();
+      return out;
+    }
+    function addMsg(who, html, cls) {
+      const d = document.createElement('div');
+      d.className = 'chat-msg' + (cls ? ' ' + cls : '');
+      d.innerHTML = `<span class="chat-msg-label">${who}</span>` + html;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+      return d;
+    }
+
+    async function ask(q) {
+      q = q.trim();
+      if (!q || busy) return;
+      busy = true; send.disabled = true;
+      addMsg('you', `<p>${esc(q)}</p>`, 'is-user');
+      history.push({ role: 'user', content: q });
+      const wait = addMsg('notebook', '<span class="thinking-dots"><span></span><span></span><span></span></span>');
+      try {
+        if (location.protocol === 'file:') throw new Error('offline');
+        const res = await fetch('/api/chat', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: history.slice(-12) }),
+        });
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        wait.remove();
+        if (!res.ok) {
+          const msg = data.error || (res.status === 429 ? 'We’ve hit today’s limit of 300 questions. Please try again tomorrow.' : 'Something went wrong. Please try again.');
+          addMsg('notebook', `<p>${esc(msg)}</p>`, 'is-error');
+          history.pop();
+        } else {
+          const d = addMsg('notebook', md(data.text || ''));
+          (data.charts || []).forEach(spec => {
+            if (spec.title) { const t = document.createElement('p'); t.className = 'chart-title'; t.style.marginTop = '16px'; t.textContent = spec.title; d.appendChild(t); }
+            const wrap = document.createElement('div');
+            wrap.className = 'chart';
+            d.appendChild(wrap);
+            window.WYWSCharts.fromSpec(wrap, spec);
+          });
+          box.scrollTop = box.scrollHeight;
+          history.push({ role: 'assistant', content: data.text || '' });
+          if (typeof data.remaining === 'number') foot.textContent = `powered by Claude · ${data.remaining} questions left today · answers can be wrong, so check the Findings page`;
+        }
+      } catch (e) {
+        wait.remove();
+        history.pop();
+        addMsg('notebook', '<p>The chat only works on the live website. The other pages work offline.</p>', 'is-error');
+      }
+      busy = false; send.disabled = false; input.focus();
+    }
+
+    form.addEventListener('submit', e => { e.preventDefault(); const q = input.value; input.value = ''; ask(q); });
+    document.querySelectorAll('.chat-prompt-btn').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+  })();
+  </script>
+</body>
+</html>

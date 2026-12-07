@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology — SleepGap</title>
+  <meta name="description" content="The data we used, the comparisons we ran, and what the data can't tell us.">
+  <script>(function(){var t;try{t=localStorage.getItem('wyws-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/1.webp">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a href="index.html" class="site-title">SleepGap</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="findings.html" class="nav-item"><span class="nav-word">Findings</span>,</a>
+      <a href="methodology.html" class="nav-item" aria-current="page"><span class="nav-word">Methodology</span>,</a>
+      <a href="glossary.html" class="nav-item"><span class="nav-word">Glossary</span>,</a>
+      <a href="sources.html" class="nav-item"><span class="nav-word">Sources</span></a>
+      <a href="chat.html" class="nav-item nav-chat"><span class="nav-word">Chat</span></a>
+      <button type="button" class="theme-toggle" aria-label="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="band band-paper" aria-labelledby="page-title">
+      <img src="img/3.webp" alt="" class="section-moon" style="right:40px;top:50px;width:180px;height:140px">
+      <div class="col-paper page-head" data-play="load">
+        <h1 class="section-heading" id="page-title">
+          <span class="reveal-mask"><span class="reveal-inner">How we</span></span>
+          <span class="reveal-mask"><span class="reveal-inner">did it</span></span>
+        </h1>
+        <p class="page-intro fade-up">Four datasets, a few careful comparisons, and some honest limits.</p>
+        <nav class="jump-nav fade-up" aria-label="Sections on this page">
+          <a href="#data">The data</a><a href="#steps">The steps</a><a href="#limits">What it can’t tell us</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="band band-dark f-section" id="data" data-play="scroll">
+      <img src="img/2.webp" alt="" class="section-moon">
+      <div class="col-dark">
+        <h2 class="section-heading"><span class="reveal-mask"><span class="reveal-inner">The data</span></span></h2>
+        <div class="table-grid" role="table" aria-label="Data sources">
+          <div class="table-row" role="row">
+            <div class="table-cell" role="columnheader"><span class="table-header-word">What</span></div>
+            <div class="table-cell" role="columnheader"><span class="table-header-word">Source</span></div>
+            <div class="table-cell" role="columnheader"><span class="table-header-word">Years</span></div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="cell">Sleep</div>
+            <div class="table-cell" role="cell">CDC’s Behavioral Risk Factor Surveillance System (<a href="glossary.html#brfss">BRFSS</a>), a yearly phone survey of U.S. adults</div>
+            <div class="table-cell" role="cell">2013, 2014, 2016, 2018, 2020, 2022</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="cell">State bills</div>
+            <div class="table-cell" role="cell">LegiScan bill datasets for 767 legislative sessions in all 50 states and DC</div>
+            <div class="table-cell" role="cell">2011–2023</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="cell">Labor laws</div>
+            <div class="table-cell" role="cell">Start dates coded by hand from KFF, A Better Balance and NCSL; minimum wages from Vaghul &amp; Zipperer</div>
+            <div class="table-cell" role="cell">2013–2022</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="cell">Politics</div>
+            <div class="table-cell" role="cell">MIT Election Data and Science Lab presidential returns</div>
+            <div class="table-cell" role="cell">2020</div>
+          </div>
+        </div>
+        <div class="display-lines">
+          <p class="display-line fade-up">2.64 million adults</p>
+          <p class="display-line fade-up">1.27 million bills</p>
+          <p class="display-line fade-up">50 states + DC</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-paper f-section" id="steps" data-play="scroll">
+      <img src="img/4.webp" alt="" class="section-moon">
+      <div class="col-paper">
+        <h2 class="section-heading"><span class="reveal-mask"><span class="reveal-inner">The steps</span></span></h2>
+        <ol class="steps">
+          <li class="fade-up"><div><p class="step-title">Count short sleep</p><p class="step-body">The survey asks, “On average, how many hours of sleep do you get in a 24-hour period?” Under 7 hours counts as <a href="glossary.html#short-sleep">short sleep</a>, the CDC’s cutoff. 5 hours or less counts as very short.</p></div></li>
+          <li class="fade-up"><div><p class="step-title">Weight every answer</p><p class="step-body">Each person has a <a href="glossary.html#survey-weight">survey weight</a>, so the totals match each state’s real adult population.</p></div></li>
+          <li class="fade-up"><div><p class="step-title">Compare like with like</p><p class="step-body">States differ in who lives there. We <a href="glossary.html#adjusted-rate">adjusted</a> each state’s rate for age, sex, race, education, income and job type, so we compare similar people.</p></div></li>
+          <li class="fade-up"><div><p class="step-title">Score each state’s protections</p><p class="step-body">One point each for paid sick leave, paid family leave, a minimum wage at least $1 above the federal $7.25, and no right-to-work law (0–4). A law counts if it was in effect by July 1 of the survey year.</p></div></li>
+          <li class="fade-up"><div><p class="step-title">Compare each state with itself</p><p class="step-body">With <a href="glossary.html#fixed-effects">two-way fixed effects</a> we ask: when a state added a protection, did its workers’ short sleep change compared with other states that same year?</p></div></li>
+          <li class="fade-up"><div><p class="step-title">Shuffle to test for luck</p><p class="step-body">We randomly swapped states’ law histories 500 times. If the real link is bigger than almost all the shuffled ones, it’s unlikely to be luck (<a href="glossary.html#permutation-test">permutation test</a>).</p></div></li>
+          <li class="fade-up"><div><p class="step-title">Run a check group</p><p class="step-body">Retirees mostly don’t work, so labor laws shouldn’t change their sleep. A big link for retirees would hint at something other than work (<a href="glossary.html#placebo-test">placebo test</a>).</p></div></li>
+          <li class="fade-up"><div><p class="step-title">Find the sleep bills</p><p class="step-body">Keyword rules scanned 1.27 million bill titles and summaries and found 1,104 bills about sleep in six types. We hand-checked the 133 that passed, leaving 101 unique laws.</p></div></li>
+          <li class="fade-up"><div><p class="step-title">Sort every law by topic</p><p class="step-body">18 states tag their bills by subject. We trained a <a href="glossary.html#classifier">text classifier</a> on 27,512 tagged bills and used it to label all 261,372 enacted bills. On states it had never seen, it was right 65% of the time.</p></div></li>
+          <li class="fade-up"><div><p class="step-title">Add politics</p><p class="step-body">States are Blue (under 45% Republican in 2020), Purple (45–55%) or Red (over 55%).</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band band-dark f-section" id="limits" data-play="scroll">
+      <img src="img/1.webp" alt="" class="section-moon">
+      <div class="col-dark">
+        <h2 class="section-heading">
+          <span class="reveal-mask"><span class="reveal-inner">What it can’t</span></span>
+          <span class="reveal-mask"><span class="reveal-inner">tell us</span></span>
+        </h2>
+        <ul class="plain-list">
+          <li class="fade-up"><span class="hl-line">Cause and effect.</span> We see laws and sleep move together, not that one causes the other.</li>
+          <li class="fade-up">Sleep is self-reported, as one number per person. We know nothing about sleep quality or timing.</li>
+          <li class="fade-up">The CDC skipped the sleep question in 2015, 2017, 2019 and 2021, and 2020 was a pandemic year.</li>
+          <li class="fade-up">We know a person’s state, not their own job benefits. Some people in “no protection” states have paid leave at work.</li>
+          <li class="fade-up">Law start dates were coded by hand, and city-level laws (like local minimum wages) aren’t included.</li>
+          <li class="fade-up">Bill topics come from a model that gets about one in three wrong.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band band-paper site-footer" data-play="scroll">
+    <div class="col-dark footer-inner">
+      <img src="img/4.webp" alt="" class="footer-moon">
+      <p class="next-label">next</p>
+      <a href="glossary.html" class="next-link"><span class="reveal-mask"><span class="reveal-inner">Glossary</span></span> <span class="arrow" aria-hidden="true">→</span></a>
+      <div class="footer-bottom">
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a><a href="findings.html">Findings</a><a href="methodology.html">Methodology</a>
+          <a href="glossary.html">Glossary</a><a href="sources.html">Sources</a><a href="chat.html">Chat</a>
+        </nav>
+        <span class="footer-meta">SleepGap · NYU · CAMS-UA 170 While You Were Sleeping · Fall 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

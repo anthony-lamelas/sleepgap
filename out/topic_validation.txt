@@ -1,0 +1,104 @@
+training bills: 27512 from 18 states
+topic
+Crime, courts & public safety      3924
+Government operations              3399
+Taxes & budget                     3396
+Education                          3047
+Health                             2973
+Business, finance & licensing      2466
+Transportation                     1733
+Agriculture & natural resources    1270
+Families & social services         1034
+Elections & ethics                 1022
+Environment & energy                983
+Labor & employment                  817
+Housing & property                  634
+Technology & communications         295
+Civil rights & privacy              181
+Ceremonial & designations           173
+Veterans & military                 165
+
+LEAVE-STATES-OUT accuracy: 0.645
+                                 precision    recall  f1-score   support
+
+Agriculture & natural resources       0.58      0.65      0.62      1270
+  Business, finance & licensing       0.57      0.61      0.59      2466
+      Ceremonial & designations       0.40      0.25      0.31       173
+         Civil rights & privacy       0.42      0.32      0.36       181
+  Crime, courts & public safety       0.73      0.66      0.69      3924
+                      Education       0.83      0.82      0.82      3047
+             Elections & ethics       0.78      0.80      0.79      1022
+           Environment & energy       0.61      0.65      0.63       983
+     Families & social services       0.57      0.66      0.61      1034
+          Government operations       0.47      0.47      0.47      3399
+                         Health       0.68      0.66      0.67      2973
+             Housing & property       0.49      0.56      0.52       634
+             Labor & employment       0.65      0.72      0.68       817
+                 Taxes & budget       0.71      0.64      0.67      3396
+    Technology & communications       0.23      0.18      0.20       295
+                 Transportation       0.68      0.73      0.70      1733
+            Veterans & military       0.45      0.68      0.54       165
+
+                       accuracy                           0.65     27512
+                      macro avg       0.58      0.59      0.58     27512
+                   weighted avg       0.65      0.65      0.65     27512
+
+accuracy by held-out state:
+state
+CO    0.51
+SD    0.51
+MT    0.52
+WV    0.56
+OH    0.58
+AK    0.59
+UT    0.60
+AZ    0.61
+KY    0.62
+HI    0.63
+ME    0.64
+TN    0.65
+TX    0.66
+LA    0.67
+AL    0.68
+MD    0.69
+MI    0.74
+ID    0.75
+
+ENACTED bills classified: 261372; median confidence 0.58; share prob<0.4: 0.29
+topic
+Government operations              0.197
+Crime, courts & public safety      0.113
+Taxes & budget                     0.103
+Business, finance & licensing      0.103
+Education                          0.095
+Health                             0.092
+Transportation                     0.061
+Families & social services         0.052
+Agriculture & natural resources    0.050
+Environment & energy               0.031
+Housing & property                 0.028
+Labor & employment                 0.025
+Elections & ethics                 0.021
+Veterans & military                0.011
+Technology & communications        0.008
+Ceremonial & designations          0.006
+Civil rights & privacy             0.003
+
+TOP TERMS:
+Agriculture & natural resources: water, agricultural, agriculture, animals, hunting, animal, conservation, parks, natural resources, wildlife, hemp, natural
+Business, finance & licensing: insurance, business, licensing, alcoholic, occupations, financial, consumer, liquor, licenses, corporations, license, gaming
+Ceremonial & designations: designate, memorial, official, revised, railroad, joint resolution, designates, revised designate, highways memorial, state, board repeal, awareness week
+Civil rights & privacy: civil rights, rights, discrimination, gender, women, civil, employment, service animals, human rights, enforcement, genetic, equality
+Crime, courts & public safety: criminal, court, firearm, crime, crimes, judicial, correctional, corrections, firearms, police, weapons, fireworks
+Education: school, education, schools, student, teachers, students, university, teacher, college, scholarship, learning, educational
+Elections & ethics: elections, election, campaign, voting, voter, political, ballot, voters, vote, candidates, ballots, candidate
+Environment & energy: energy, utility, utilities, electric, gas, electricity, waste, environment, utility district, recycling, water, wastewater
+Families & social services: child, children, juvenile, foster, juveniles, family, aging, human services, adoption, minors, divorce, minor
+Government operations: retirement, county, rule, legislature, municipalities, counties, municipal, enacted extends, commission, june tca, board, city
+Health: health, medicaid, abortion, medical, hospital, environmental, pharmacy, appropriations supplemental, nursing, drug, environmental protection, patients
+Housing & property: housing, property, tenant, homelessness, landlord, rule, homeless, land, real, rent, zoning, land use
+Labor & employment: employment, labor, wage, employers, workforce, compensation, workers, employee, unemployment, employees, employer, leave
+Taxes & budget: tax, appropriation, taxes, taxation, appropriations, budget, revenue, appropriates, fund, appropriates funds, financing management, state financing
+Technology & communications: technology, electronic, internet, broadband, communications, telecommunications, cybersecurity, notice, calls, mail, neutrality, data
+Transportation: vehicles, transportation, vehicle, highway, traffic, driver, road, highways, roads, driving, transit, plate
+Veterans & military: veterans, military, veteran, account, robert, members, exempting, active duty, duty, military affairs, national guard, portion route
