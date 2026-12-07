@@ -1,0 +1,18 @@
+topic,coef_per10pts_retirees,coef_per10pts_workers,se_retirees,se_workers,perm_p_retirees,perm_p_workers
+Agriculture & natural resources,-0.53,0.42,0.57,0.81,0.375,0.542
+"Business, finance & licensing",0.2,0.12,0.54,0.67,0.741,0.867
+Ceremonial & designations,0.52,-0.7,0.41,0.45,0.674,0.545
+Civil rights & privacy,2.77,-4.81,3.52,3.93,0.422,0.189
+"Crime, courts & public safety",-0.34,-0.05,0.62,0.75,0.425,0.914
+Education,-0.68,0.95,0.67,0.69,0.286,0.153
+Elections & ethics,0.85,2.12,1.31,1.12,0.482,0.1
+Environment & energy,0.93,1.58,1.08,0.84,0.266,0.116
+Families & social services,-0.99,-1.04,0.73,1.01,0.186,0.196
+Government operations,-0.18,-0.63,0.18,0.25,0.605,0.103
+Health,0.46,0.14,0.54,0.59,0.465,0.821
+Housing & property,-0.59,-0.43,0.97,1.17,0.598,0.708
+Labor & employment,0.21,-0.82,0.98,1.2,0.807,0.452
+Taxes & budget,0.06,-0.1,0.31,0.48,0.897,0.857
+Technology & communications,2.52,0.61,1.79,1.7,0.146,0.734
+Transportation,1.07,1.55,0.57,0.78,0.086,0.02
+Veterans & military,0.32,-0.09,1.59,1.39,0.821,0.957

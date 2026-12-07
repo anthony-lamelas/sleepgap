@@ -1,0 +1,222 @@
+[
+{
+"id": "confidence-interval",
+"term": "95% range (confidence interval)",
+"definition": "The range of values that fit the data well. If it crosses zero, the result could be chance."
+},
+{
+"id": "aasm",
+"term": "AASM",
+"definition": "The American Academy of Sleep Medicine, the main professional group for U.S. sleep doctors."
+},
+{
+"id": "adjusted-rate",
+"term": "Adjusted rate",
+"definition": "A rate recalculated as if every state had the same mix of people (age, sex, race, education, income, job type), so differences aren’t just about who lives there."
+},
+{
+"id": "association",
+"term": "Association",
+"definition": "When two things move together. It doesn’t say which causes which, or whether something else causes both."
+},
+{
+"id": "brfss",
+"term": "BRFSS",
+"definition": "The Behavioral Risk Factor Surveillance System: the CDC’s yearly phone survey of more than 400,000 U.S. adults about health habits, including sleep."
+},
+{
+"id": "causation",
+"term": "Causation",
+"definition": "When one thing actually makes another happen. Showing it usually takes an experiment or a very strong natural comparison."
+},
+{
+"id": "cdc",
+"term": "CDC",
+"definition": "The Centers for Disease Control and Prevention, the U.S. public health agency that runs the BRFSS."
+},
+{
+"id": "census-division",
+"term": "Census division",
+"definition": "One of nine regional groups of states set by the U.S. Census Bureau, like New England or the Mountain states. We used them to compare states with their neighbors."
+},
+{
+"id": "circadian-rhythm",
+"term": "Circadian rhythm",
+"definition": "The body’s roughly 24-hour internal clock, set mainly by light, that controls when we feel sleepy and alert."
+},
+{
+"id": "correlation",
+"term": "Correlation (r)",
+"definition": "A number from −1 to +1 for how closely two things line up. 0 means no straight-line link; +0.5 is a moderate positive link."
+},
+{
+"id": "daylight-saving-time",
+"term": "Daylight saving time (DST)",
+"definition": "Moving clocks an hour ahead in spring and back in fall. “Permanent DST” would keep the later summer clock all year."
+},
+{
+"id": "divergence",
+"term": "Divergence",
+"definition": "When groups that started out similar move apart over time."
+},
+{
+"id": "enacted-bill",
+"term": "Enacted bill",
+"definition": "A bill that passed the legislature and became law."
+},
+{
+"id": "hours-of-service",
+"term": "Hours-of-service rules",
+"definition": "Limits on how long drivers, like truckers, can work before they must rest. Some state laws grant exceptions."
+},
+{
+"id": "infant-safe-sleep",
+"term": "Infant safe sleep",
+"definition": "Practices that lower the risk of sudden infant death, like putting babies to sleep on their backs in a bare crib."
+},
+{
+"id": "labor-protection-index",
+"term": "Labor-protection index",
+"definition": "Our 0–4 score for each state and year: one point each for paid sick leave, paid family leave, a minimum wage at least $1 above federal, and no right-to-work law."
+},
+{
+"id": "legiscan",
+"term": "LegiScan",
+"definition": "A service that collects bills from every U.S. state legislature. We used its bulk datasets."
+},
+{
+"id": "low-income",
+"term": "Low income",
+"definition": "In our charts, a household income under $35,000 a year."
+},
+{
+"id": "mandatory-overtime",
+"term": "Mandatory overtime ban",
+"definition": "A law that stops employers, often hospitals, from requiring nurses to work past their scheduled shift."
+},
+{
+"id": "medicaid-expansion",
+"term": "Medicaid expansion",
+"definition": "Extending Medicaid health coverage to most low-income adults under the Affordable Care Act. We tracked it but left it out of our index."
+},
+{
+"id": "minimum-wage",
+"term": "Minimum wage",
+"definition": "The lowest hourly pay allowed by law. The federal minimum has been $7.25 since 2009; many states set a higher one."
+},
+{
+"id": "p-value",
+"term": "p-value",
+"definition": "The chance of seeing a result at least this big if there were really no link. Under 0.05 usually means luck is an unlikely explanation."
+},
+{
+"id": "paid-family-leave",
+"term": "Paid family leave",
+"definition": "Paid time off, usually through a state insurance program, to care for a new child or a seriously ill family member."
+},
+{
+"id": "paid-sick-leave",
+"term": "Paid sick leave",
+"definition": "A legal right to earn paid days off when you or a family member is sick."
+},
+{
+"id": "partisan-lean",
+"term": "Partisan lean (Blue, Purple, Red)",
+"definition": "Our grouping of states by the Republican share of the 2020 presidential vote: Blue under 45%, Purple 45–55%, Red over 55%."
+},
+{
+"id": "percentage-point",
+"term": "Percentage point",
+"definition": "The plain difference between two percentages. Going from 33% to 36% is a rise of 3 percentage points."
+},
+{
+"id": "permutation-test",
+"term": "Permutation test",
+"definition": "A check for luck: shuffle which state had which law history many times and see how often the shuffled data shows a link as big as the real one."
+},
+{
+"id": "placebo-test",
+"term": "Placebo test (check group)",
+"definition": "Running the same analysis on a group the policy shouldn’t affect, like retirees for labor laws. A big effect there would be a warning sign."
+},
+{
+"id": "pre-trend",
+"term": "Pre-trend",
+"definition": "A change that was already happening before a policy started. It makes it harder to credit the policy."
+},
+{
+"id": "regression",
+"term": "Regression",
+"definition": "A statistical method that estimates how one thing changes with another while holding other factors steady."
+},
+{
+"id": "retiree",
+"term": "Retiree",
+"definition": "A survey respondent who says they are retired. Our check group for labor laws."
+},
+{
+"id": "right-to-work",
+"term": "Right-to-work law",
+"definition": "A state law saying workers can’t be required to pay union fees to keep a job. It tends to weaken unions."
+},
+{
+"id": "school-start-times",
+"term": "School start times",
+"definition": "When the school day begins. Pediatricians recommend middle and high schools start at 8:30 a.m. or later."
+},
+{
+"id": "self-reported",
+"term": "Self-reported",
+"definition": "Information people give about themselves. People often over- or under-estimate their own sleep."
+},
+{
+"id": "short-sleep",
+"term": "Short sleep",
+"definition": "Sleeping less than 7 hours in 24 hours. Sleep experts recommend at least 7 hours a night for adults."
+},
+{
+"id": "sleep-debt",
+"term": "Sleep debt",
+"definition": "The running gap between the sleep you need and the sleep you get."
+},
+{
+"id": "sleep-duration",
+"term": "Sleep duration",
+"definition": "How many hours someone sleeps in a 24-hour period."
+},
+{
+"id": "standard-time",
+"term": "Standard time",
+"definition": "The “winter” clock. Sleep doctors favor keeping it all year because it better matches morning light to the body clock."
+},
+{
+"id": "statistically-significant",
+"term": "Statistically significant",
+"definition": "Unlikely to be due to chance alone, usually p < 0.05. It doesn’t mean big or important."
+},
+{
+"id": "survey-weight",
+"term": "Survey weight",
+"definition": "A number attached to each answer so the sample matches the real population, for example counting under-surveyed groups more."
+},
+{
+"id": "classifier",
+"term": "Text classifier",
+"definition": "A computer model that learns to sort text into categories from labeled examples. Ours sorted bill titles into 17 topics."
+},
+{
+"id": "fixed-effects",
+"term": "Two-way fixed effects",
+"definition": "A method that compares each state only with itself over time and removes anything that hit every state in the same year, like a pandemic."
+},
+{
+"id": "very-short-sleep",
+"term": "Very short sleep",
+"definition": "Sleeping 5 hours or less in 24 hours."
+},
+{
+"id": "wage-worker",
+"term": "Wage worker",
+"definition": "Someone who works for pay for an employer, as opposed to self-employed, retired or not working. The survey calls this “employed for wages.”"
+}
+]

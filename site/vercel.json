@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/chat.py": {
+      "maxDuration": 60,
+      "includeFiles": "api/_data/**"
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    }
+  ]
+}
