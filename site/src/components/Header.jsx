@@ -1,7 +1,8 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from '../lib/theme.js';
 
 const NAV = [
+  ['/', 'Home', ','],
   ['/findings', 'Findings', ','],
   ['/methodology', 'Methodology', ','],
   ['/glossary', 'Glossary', ','],
@@ -12,10 +13,10 @@ export default function Header() {
   const [theme, toggle] = useTheme();
   return (
     <header className="site-header" id="top">
-      <NavLink to="/" end className="site-title">SleepGap</NavLink>
+      <Link to="/" className="site-title">SleepGap</Link>
       <nav className="site-nav" aria-label="Primary navigation">
         {NAV.map(([to, word, comma]) => (
-          <NavLink key={to} to={to} className="nav-item"><span className="nav-word">{word}</span>{comma}</NavLink>
+          <NavLink key={to} to={to} end={to === '/'} className="nav-item"><span className="nav-word">{word}</span>{comma}</NavLink>
         ))}
         <NavLink to="/chat" className="nav-item nav-chat"><span className="nav-word">Chat</span></NavLink>
         <button type="button" className="theme-toggle" onClick={toggle}

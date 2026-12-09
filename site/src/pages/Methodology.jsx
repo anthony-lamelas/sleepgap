@@ -5,7 +5,7 @@ import { usePlayAll } from '../lib/reveal.js';
 import { useTitle } from '../lib/useTitle.js';
 
 export default function Methodology() {
-  useTitle('Methodology — SleepGap', 'The data we used, the comparisons we ran, and what the data can\u2019t tell us.');
+  useTitle('SleepGap', 'The data we used, the comparisons we ran, and what the data can\u2019t tell us.');
   const ref = usePlayAll();
   return (
     <>

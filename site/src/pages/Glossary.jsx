@@ -15,7 +15,7 @@ const GROUPS = TERMS.reduce((acc, t) => {
 }, {});
 
 export default function Glossary() {
-  useTitle('Glossary — SleepGap', 'Every sleep, policy and statistics term used on this site, in plain words.');
+  useTitle('SleepGap', 'Every sleep, policy and statistics term used on this site, in plain words.');
   const ref = usePlayAll();
   const [query, setQuery] = useState('');
   const [searched, setSearched] = useState(false); // once searching, keep groups revealed
