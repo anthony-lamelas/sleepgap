@@ -1,5 +1,5 @@
-"""Single source for glossary terms -> site/glossary.html and site/api/_data/glossary.json."""
-import html, json
+"""Single source for glossary terms -> site/api/_data/glossary.json (read by the Glossary page and the chat)."""
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,27 +55,9 @@ TERMS = [
 def main():
     terms = sorted(TERMS, key=lambda t: t[1].lower())
     names = {t[0]: t[1] for t in TERMS}
-    json.dump([{"id": t[0], "term": t[1], "definition": t[2]} for t in terms],
+    json.dump([{"id": t[0], "term": t[1], "definition": t[2], **({"see": t[3]} if len(t) > 3 else {})} for t in terms],
               open(SITE / "api" / "_data" / "glossary.json", "w"), ensure_ascii=False, indent=0)
-    groups = {}
-    for t in terms:
-        groups.setdefault(t[1][0].upper() if t[1][0].isalpha() else "#", []).append(t)
-    letters = "".join(f'<a href="#letter-{k}">{k}</a>' for k in groups)
-    body = []
-    for k, items in groups.items():
-        rows = []
-        for t in items:
-            see = f' <span class="see">See also <a href="#{t[3]}">{html.escape(names[t[3]])}</a>.</span>' if len(t) > 3 else ""
-            rows.append(f'          <div class="glossary-row" id="{t[0]}" data-text="{html.escape((t[1] + " " + t[2]).lower())}">\n'
-                        f'            <div class="glossary-term"><span>{html.escape(t[1])}</span></div>\n'
-                        f'            <div class="glossary-def">{html.escape(t[2])}{see}</div>\n          </div>')
-        body.append(f'        <div class="letter-group fade-up" id="letter-{k}">\n          <h2 class="letter">{k}</h2>\n'
-                    f'          <div class="glossary-table">\n' + "\n".join(rows) + '\n          </div>\n        </div>')
-    page = TEMPLATE.replace("{{COUNT}}", str(len(terms))).replace("{{LETTERS}}", letters).replace("{{BODY}}", "\n".join(body))
-    (SITE / "glossary.html").write_text(page, encoding="utf-8")
     print(len(terms), "terms")
-
-TEMPLATE = open(Path(__file__).with_name("glossary_template.html"), encoding="utf-8").read()
 
 if __name__ == "__main__":
     main()

@@ -7,7 +7,7 @@ From 2013–14 to 2022, short sleep (under 7 hours) among wage workers rose 3.2 
 Built for NYU CAMS-UA 170, *While You Were Sleeping* (Fall 2026).
 
 ## The site
-`site/` is a static website plus one serverless function:
+`site/` is a React app (Vite) plus one Python serverless function for the chat:
 
 | Page | What it shows |
 |---|---|
@@ -18,16 +18,24 @@ Built for NYU CAMS-UA 170, *While You Were Sleeping* (Fall 2026).
 | Sources | data sets and research cited |
 | Chat | ask questions of the data (Claude + read-only tools over `site/api/_data`) |
 
-Run it locally:
+Layout: `site/src/pages` (one file per page), `site/src/components`, `site/src/lib/charts.js` (the SVG chart kit), `site/src/data/charts.json` (chart data), `site/api` (chat function and its data).
+
+Run it locally (Node 18+ and Python 3.11+):
 ```bash
 uv venv && uv pip install -r site/requirements.txt
-export ANTHROPIC_API_KEY=...       # optional; the chat stays off without it
-.venv/bin/python site/dev_server.py   # http://localhost:8000
+cd site && npm install
+npm run dev        # site on http://localhost:5173, chat API on :8000
 ```
-All pages except Chat also work opened straight from disk.
+For the chat, put `ANTHROPIC_API_KEY=...` in the project's `.env` (git-ignored) or export it. Without a key the chat replies that it's switched off.
+
+Tests (also run by GitHub Actions on every push and pull request):
+```bash
+cd site && npm test && npm run build              # React pages, charts, chat UI
+.venv/bin/python -m unittest discover -s tests    # chat API and data tools
+```
 
 ### Deploying (Vercel)
-Set the project root to `site/`. Environment variables:
+Set the project root to `site/` (Vercel detects Vite; `vercel.json` sets the build and the chat function). Environment variables:
 - `ANTHROPIC_API_KEY` (required for chat)
 - `KV_REST_API_URL` + `KV_REST_API_TOKEN` (Upstash Redis, which enforces the shared 300 questions/day cap)
 - `CHAT_DAILY_CAP` (optional, default 300)
@@ -41,7 +49,7 @@ Raw data isn't in this repo because of size. To rebuild it:
 3. `scripts/build_policy_panel.py` builds the state × year labor-law panel.
 4. `scripts/build_brfss.py`, `analyze_policy.py`, `inference.py`, `robust_policy.py` and `pretrend.py` run the main analysis.
 5. `scripts/sleep_bills.py`, `curate_enacted.py`, `classify_topics.py` and `topic_analysis.py` handle the bills.
-6. `scripts/build_semantic.py` and `scripts/build_glossary.py` build the site's data tables and glossary.
+6. `scripts/build_semantic.py` and `scripts/build_glossary.py` build the chat's data tables and the glossary (`site/api/_data/glossary.json`, which the Glossary page also reads).
 
 Results land in `out/`.
 

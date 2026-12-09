@@ -1,6 +1,7 @@
-"""Local preview: serves the static site and /api/chat on http://localhost:8000.
-Run from the project root:  .venv/bin/python site/dev_server.py
-Chat needs ANTHROPIC_API_KEY in your environment; without it /api/chat returns a friendly 503."""
+"""Local chat API (and a preview of the built site) on http://localhost:8000.
+Normally started by `npm run dev` (in site/), which proxies /api here from Vite.
+On its own it also serves the production build in site/dist (run `npm run build` first).
+Chat needs ANTHROPIC_API_KEY in your environment or in the project .env; without it /api/chat returns a friendly 503."""
 import json
 import os
 import sys
@@ -9,6 +10,14 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "api"))
+
+# Local only: pick up ANTHROPIC_API_KEY (etc.) from the project's .env (git-ignored).
+_env = os.path.join(os.path.dirname(HERE), ".env")
+if os.path.exists(_env):
+    for line in open(_env, encoding="utf-8"):
+        k, sep, v = line.strip().partition("=")
+        if sep and not k.startswith("#"):
+            os.environ.setdefault(k.strip().removeprefix("export "), v.strip().strip("'\""))
 import chat  # noqa: E402
 
 
@@ -29,6 +38,13 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def send_head(self):
+        # Page routes like /findings have no file: serve the React app's index.html.
+        path = self.translate_path(self.path)
+        if not os.path.exists(path) and "." not in os.path.basename(self.path.split("?")[0]):
+            self.path = "/index.html"
+        return super().send_head()
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
@@ -37,4 +53,4 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8000"))
     print(f"http://localhost:{port}  (chat key {'set' if os.environ.get('ANTHROPIC_API_KEY') else 'NOT set'})")
-    ThreadingHTTPServer(("127.0.0.1", port), partial(Handler, directory=HERE)).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", port), partial(Handler, directory=os.path.join(HERE, "dist"))).serve_forever()
