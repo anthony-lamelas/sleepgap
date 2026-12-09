@@ -16,8 +16,9 @@ _env = os.path.join(os.path.dirname(HERE), ".env")
 if os.path.exists(_env):
     for line in open(_env, encoding="utf-8"):
         k, sep, v = line.strip().partition("=")
-        if sep and not k.startswith("#"):
-            os.environ.setdefault(k.strip().removeprefix("export "), v.strip().strip("'\""))
+        v = v.strip().strip("'\"")
+        if sep and v and not k.startswith("#"):   # skip blank values like "KEY="
+            os.environ.setdefault(k.strip().removeprefix("export "), v)
 import chat  # noqa: E402
 
 
@@ -52,5 +53,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8000"))
-    print(f"http://localhost:{port}  (chat key {'set' if os.environ.get('ANTHROPIC_API_KEY') else 'NOT set'})")
+    print(f"http://localhost:{port}  (chat key {'set' if os.environ.get('ANTHROPIC_API_KEY') else 'NOT set'})", flush=True)
     ThreadingHTTPServer(("127.0.0.1", port), partial(Handler, directory=os.path.join(HERE, "dist"))).serve_forever()

@@ -4,7 +4,7 @@ import { usePlayAll } from '../lib/reveal.js';
 import { useTitle } from '../lib/useTitle.js';
 
 export default function Sources() {
-  useTitle('Sources — SleepGap', 'Data sets and research behind this site.');
+  useTitle('SleepGap', 'Data sets and research behind this site.');
   const ref = usePlayAll();
   return (
     <>

@@ -16,7 +16,7 @@ describe('pages', () => {
     ['/methodology', 'How we did it'],
     ['/glossary', 'Glossary'],
     ['/sources', 'Sources'],
-    ['/chat', 'Ask the data'],
+    ['/chat', 'What do you want to know about sleep?'],
   ])('%s renders its heading', (path, heading) => {
     at(path);
     expect(h1()).toContain(heading);
@@ -81,9 +81,10 @@ describe('chat', () => {
     const { container } = at('/chat');
     fireEvent.change(screen.getByLabelText('Your question'), { target: { value: 'How did US sleep change?' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
-    await waitFor(() => expect(container.querySelector('.chat-msg strong')?.textContent).toBe('rose'));
-    expect(container.querySelector('.chat-msg .chart svg')).not.toBeNull();
-    expect(screen.getByText(/299 questions left today/)).toBeTruthy();
+    await waitFor(() => expect(container.querySelector('.chat-answer strong')?.textContent).toBe('rose'));
+    expect(container.querySelector('.chat-chart svg')).not.toBeNull();
+    expect(screen.getByText('How did US sleep change?')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /New chat/ })).toBeTruthy();
   });
 
   it('shows server errors in the thread', async () => {
@@ -91,5 +92,15 @@ describe('chat', () => {
     at('/chat');
     fireEvent.click(screen.getAllByRole('button', { name: /Which states got the worst/ })[0]);
     await waitFor(() => expect(screen.getByText(/isn't switched on yet/)).toBeTruthy());
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
+  });
+
+  it('new chat goes back to the start screen', async () => {
+    globalThis.fetch = reply(200, { text: 'Hello.' });
+    at('/chat');
+    fireEvent.click(screen.getAllByRole('button', { name: /Which states got the worst/ })[0]);
+    await waitFor(() => expect(screen.getByRole('button', { name: /New chat/ })).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: /New chat/ }));
+    expect(h1()).toContain('What do you want to know about sleep?');
   });
 });
