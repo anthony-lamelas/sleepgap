@@ -13,3 +13,5 @@ site/juice/
 out/*.log
 # private planning notes
 SPEC.md
+node_modules/
+site/dist/

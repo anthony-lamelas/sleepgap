@@ -1,5 +1,9 @@
 juice/
 dev_server.py
+dev.mjs
 __pycache__/
 *.pyc
 .env*
+node_modules/
+dist/
+src/test/

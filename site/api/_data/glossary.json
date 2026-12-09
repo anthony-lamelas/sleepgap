@@ -17,7 +17,8 @@
 {
 "id": "association",
 "term": "Association",
-"definition": "When two things move together. It doesn’t say which causes which, or whether something else causes both."
+"definition": "When two things move together. It doesn’t say which causes which, or whether something else causes both.",
+"see": "causation"
 },
 {
 "id": "brfss",
@@ -27,12 +28,14 @@
 {
 "id": "causation",
 "term": "Causation",
-"definition": "When one thing actually makes another happen. Showing it usually takes an experiment or a very strong natural comparison."
+"definition": "When one thing actually makes another happen. Showing it usually takes an experiment or a very strong natural comparison.",
+"see": "association"
 },
 {
 "id": "cdc",
 "term": "CDC",
-"definition": "The Centers for Disease Control and Prevention, the U.S. public health agency that runs the BRFSS."
+"definition": "The Centers for Disease Control and Prevention, the U.S. public health agency that runs the BRFSS.",
+"see": "brfss"
 },
 {
 "id": "census-division",
@@ -52,7 +55,8 @@
 {
 "id": "daylight-saving-time",
 "term": "Daylight saving time (DST)",
-"definition": "Moving clocks an hour ahead in spring and back in fall. “Permanent DST” would keep the later summer clock all year."
+"definition": "Moving clocks an hour ahead in spring and back in fall. “Permanent DST” would keep the later summer clock all year.",
+"see": "standard-time"
 },
 {
 "id": "divergence",
@@ -107,7 +111,8 @@
 {
 "id": "p-value",
 "term": "p-value",
-"definition": "The chance of seeing a result at least this big if there were really no link. Under 0.05 usually means luck is an unlikely explanation."
+"definition": "The chance of seeing a result at least this big if there were really no link. Under 0.05 usually means luck is an unlikely explanation.",
+"see": "statistically-significant"
 },
 {
 "id": "paid-family-leave",
@@ -132,7 +137,8 @@
 {
 "id": "permutation-test",
 "term": "Permutation test",
-"definition": "A check for luck: shuffle which state had which law history many times and see how often the shuffled data shows a link as big as the real one."
+"definition": "A check for luck: shuffle which state had which law history many times and see how often the shuffled data shows a link as big as the real one.",
+"see": "p-value"
 },
 {
 "id": "placebo-test",
@@ -187,7 +193,8 @@
 {
 "id": "standard-time",
 "term": "Standard time",
-"definition": "The “winter” clock. Sleep doctors favor keeping it all year because it better matches morning light to the body clock."
+"definition": "The “winter” clock. Sleep doctors favor keeping it all year because it better matches morning light to the body clock.",
+"see": "daylight-saving-time"
 },
 {
 "id": "statistically-significant",

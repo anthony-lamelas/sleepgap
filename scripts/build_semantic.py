@@ -113,7 +113,7 @@ def main():
         "divergence": {
             "description": "Adjusted short sleep (<7h) among wage employees, average of 2013-14 vs 2022, by state labor-protection group (2022 labor index).",
             "groups": {"none (0 protections, 18 states)": {"change_pts": 3.2}, "strong (3-4 protections, 14 states)": {"change_pts": 1.5}},
-            "series": json.load(open(ROOT / "site" / "data" / "charts.json"))["workers_adj"] if (ROOT / "site" / "data" / "charts.json").exists() else None,
+            "series": json.load(open(ROOT / "site" / "src" / "data" / "charts.json"))["workers_adj"] if (ROOT / "site" / "src" / "data" / "charts.json").exists() else None,
         },
         "labor_index_twfe": pd.read_csv(OUT / "policy_inference.csv").to_dict("records"),
         "worker_subgroups": pd.read_csv(OUT / "worker_subgroups.csv").to_dict("records"),
