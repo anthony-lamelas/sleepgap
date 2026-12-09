@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Home from './pages/Home.jsx';
@@ -13,13 +13,20 @@ export const PAGES = [
   ['/glossary', Glossary], ['/sources', Sources], ['/chat', Chat],
 ];
 
-/** New page: scroll to top, or to the #hash target (e.g. /glossary#brfss). */
+/**
+ * New page: jump (not smooth-scroll) to the top, or to the #hash target (e.g. /glossary#brfss), before the
+ * first paint, so each page's reveal animations start fresh from the top. Same-page #links keep the
+ * browser's smooth scrolling.
+ */
 function ScrollManager() {
   const { pathname, hash } = useLocation();
-  useEffect(() => {
-    if (!hash) { window.scrollTo(0, 0); return; }
-    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (el) el.scrollIntoView();
+  const lastPath = useRef(null);
+  useLayoutEffect(() => {
+    if (lastPath.current === pathname) return;   // only the hash changed: let the browser scroll smoothly
+    lastPath.current = pathname;
+    const el = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (el) el.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, hash]);
   return null;
 }

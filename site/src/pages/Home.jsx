@@ -4,7 +4,7 @@ import { Play, Mask, Hl } from '../components/Reveal.jsx';
 import { useTitle } from '../lib/useTitle.js';
 
 export default function Home() {
-  useTitle('SleepGap — Does state policy affect sleep?', 'A class project for NYU CAMS-UA 170: does the state you work in shape how much you sleep?');
+  useTitle('SleepGap', 'A class project for NYU CAMS-UA 170: does the state you work in shape how much you sleep?');
   const moon = useRef(null);
   useEffect(() => {
     const raf = requestAnimationFrame(() => moon.current?.classList.add('is-visible'));
@@ -13,7 +13,13 @@ export default function Home() {
   return (
     <main>
       <Play as="section" mode="load" className="band home-hero" aria-label="Introduction">
-        <img ref={moon} src="/img/0.webp" alt="Hand-drawn sleeping crescent moon with closed eyes, a broad smile, and a tiny floating z" className="home-moon" width="650" height="500" />
+        {/* Moon with three z's that rise one after another (z's are separate images so they can move). */}
+        <div ref={moon} className="home-moon" role="img" aria-label="Hand-drawn sleeping crescent moon with closed eyes and a smile, with z's floating up">
+          <img src="/img/moon.webp" alt="" width="650" height="500" />
+          <span className="moon-z" aria-hidden="true" />
+          <span className="moon-z" aria-hidden="true" />
+          <span className="moon-z" aria-hidden="true" />
+        </div>
 
         <div className="home-top">
           <h1 className="hero-headline">
@@ -44,7 +50,6 @@ export default function Home() {
               <Link to="/findings" className="pill-link pill-solid">See the findings <span className="arrow" aria-hidden="true">→</span></Link>
               <Link to="/chat" className="pill-link pill-outline">Ask the data <span className="arrow" aria-hidden="true">→</span></Link>
             </div>
-            <p className="home-note">short sleep = under 7 hours a night<br />a link, not proof of cause<br />NYU · CAMS-UA 170 · While You Were Sleeping</p>
           </div>
         </div>
       </Play>

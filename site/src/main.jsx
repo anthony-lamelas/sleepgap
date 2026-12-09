@@ -4,6 +4,9 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './styles.css';
 
+// We manage scroll position on page changes ourselves (see ScrollManager in App.jsx).
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

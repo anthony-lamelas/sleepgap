@@ -18,7 +18,7 @@ const JUMPS = [['gap', 'The gap'], ['each', 'One law at a time'], ['who', 'Who']
   ['salt', 'Grain of salt'], ['politics', 'Red and blue'], ['statehouses', 'Statehouses'], ['everything', 'Everything else']];
 
 export default function Findings() {
-  useTitle('Findings — SleepGap', 'What a decade of CDC sleep data and state laws show about workers’ sleep.');
+  useTitle('SleepGap', 'What a decade of CDC sleep data and state laws show about workers’ sleep.');
   return (
     <>
       <main>
