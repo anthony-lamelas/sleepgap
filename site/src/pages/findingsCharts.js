@@ -25,7 +25,7 @@ export const gap = {
 // 02 each protection
 const order = ['Wage employees', 'Low-income wage employees', 'All adults', 'Retirees (check group)'];
 export const each = {
-  xLabel: PER_PROTECTION, yLabel: 'Group',
+  xLabel: PER_PROTECTION, yLabel: 'Group of adults',
   rows: order.map(g => D.twfe.find(r => r.group === g)).map(r => {
     const retirees = r.group.startsWith('Retirees');
     return { label: r.group, value: r.coef, ...ci(r), muted: retirees, hollow: retirees, note: retirees ? 'could be chance' : 'unlikely to be chance' };
@@ -37,7 +37,7 @@ const pick = [['all wage employees', 'All wage workers'], ['uninsured', 'Uninsur
   ['low income (<$35k)', 'Income under $35k'], ['no college degree', 'No college degree'], ['renters', 'Renters'],
   ['White', 'White'], ['women', 'Women'], ['college grad', 'College grads'], ['Black', 'Black']];
 export const who = {
-  xLabel: PER_PROTECTION, yLabel: 'Workers who are…',
+  xLabel: PER_PROTECTION, yLabel: 'Wage workers who are…',
   rows: pick.map(([k, label]) => {
     const r = sub(k);
     return { label, value: r.coef, ...ci(r), color: k === 'Black' ? 'var(--c-none)' : (k === 'all wage employees' ? 'var(--band-ink)' : undefined), note: `${r.N.toLocaleString()} survey answers` };
@@ -47,7 +47,7 @@ export const who = {
 // 04 exception
 const ex = [['all wage employees', 'All wage workers'], ['White', 'White'], ['Hispanic', 'Hispanic'], ['Black', 'Black']];
 export const exception = {
-  xLabel: 'Wage workers', yLabel: 'Rise in short sleep (percentage points)', valueLabels: true, yMax: 5,
+  xLabel: 'Wage workers, by race', yLabel: 'Rise in short sleep (percentage points)', valueLabels: true, yMax: 5,
   categories: ex.map(e => e[1]),
   series: [
     { name: 'No protections', color: 'var(--c-none)', values: ex.map(([k]) => sub(k).chg_none) },

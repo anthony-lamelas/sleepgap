@@ -32,6 +32,13 @@ describe('chart kit', () => {
     draw(n, 'dots', { xLabel: 'Change', yLabel: 'Group', rows: [{ label: 'A', value: -0.8, lo: -1.2, hi: -0.4 }] });
     expect(n.querySelectorAll('line').length).toBeGreaterThan(1);
     expect(n.textContent).toContain('A');
+    expect(axisTitles(n)).toEqual(expect.arrayContaining(['Change', 'Group']));
+  });
+
+  it('dot charts say which side of zero is less short sleep', () => {
+    const n = box();
+    draw(n, 'dots', { xLabel: 'Change', yLabel: 'Group', xMin: -3, xMax: 1, rows: [{ label: 'A', value: -0.8, lo: -1.2, hi: -0.4 }] });
+    expect(axisTitles(n)).toEqual(expect.arrayContaining(['← less short sleep']));
   });
 
   it('fromSpec (chat charts) handles bar, line, scatter and empty specs', () => {

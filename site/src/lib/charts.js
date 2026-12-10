@@ -45,11 +45,34 @@ function svgRoot(node, w, h, title) {
   node.innerHTML = '';
   return el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: 'img', 'aria-label': title || 'chart' }, node);
 }
+/** Shrink a label's font until it fits maxW (browsers only; jsdom can't measure text). */
+function fit(t, maxW, minPx = 9) {
+  if (!t.getComputedTextLength || !(maxW > 0)) return t;
+  const len = t.getComputedTextLength();
+  if (len > maxW) {
+    const px = parseFloat(getComputedStyle(t).fontSize) || 12;
+    t.style.fontSize = Math.max(minPx, Math.floor(px * maxW / len * 10) / 10) + 'px';
+  }
+  return t;
+}
 function xTitle(s, M, w, h, label) {
-  el('text', { x: M.l + (w - M.l - M.r) / 2, y: h - 6, 'text-anchor': 'middle', class: 'axis-title', text: label }, s);
+  const t = el('text', { x: M.l + (w - M.l - M.r) / 2, y: h - 6, 'text-anchor': 'middle', class: 'axis-title', text: label }, s);
+  if (!t.getComputedTextLength) return;
+  if (t.getComputedTextLength() > w - M.l - M.r) t.setAttribute('x', w / 2);   // use the full width
+  if (t.getComputedTextLength() > w - 8) {                                     // still too long: two lines
+    const words = label.split(' '), mid = Math.ceil(words.length / 2);
+    t.textContent = '';
+    // second line keeps the usual baseline; the first sits one line above it (still below the tick labels)
+    [words.slice(0, mid).join(' '), words.slice(mid).join(' ')].forEach((line, i) =>
+      el('tspan', { x: t.getAttribute('x'), dy: i ? '1.15em' : '-1.15em', text: line }, t));
+    return;
+  }
+  fit(t, w - 8);
 }
 function yTitle(s, M, h, label) {
-  el('text', { transform: `translate(12 ${M.t + (h - M.t - M.b) / 2}) rotate(-90)`, 'text-anchor': 'middle', class: 'axis-title', text: label }, s);
+  const t = el('text', { transform: `translate(12 ${M.t + (h - M.t - M.b) / 2}) rotate(-90)`, 'text-anchor': 'middle', class: 'axis-title', text: label }, s);
+  if (t.getComputedTextLength && t.getComputedTextLength() > h - M.t - M.b) t.setAttribute('transform', `translate(12 ${h / 2}) rotate(-90)`);
+  fit(t, h - 8);
 }
 const GRID = 'stroke:var(--chart-grid);stroke-width:1';
 const AXIS = 'stroke:var(--chart-axis);stroke-width:1';
@@ -98,7 +121,7 @@ function line(node, o) {
   if (o.endLabels !== false) {
     labels.sort((a, b) => a.y - b.y);
     for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 15) labels[i].y = labels[i - 1].y + 15;
-    labels.forEach(l => el('text', { x: l.x + 10, y: l.y + 4, style: `fill:${l.color};font-size:${l.emphasis ? 13 : 12}px;${l.emphasis ? 'font-weight:700' : ''}`, text: l.name }, s));
+    labels.forEach(l => fit(el('text', { x: l.x + 10, y: l.y + 4, style: `fill:${l.color};font-size:${l.emphasis ? 13 : 12}px;${l.emphasis ? 'font-weight:700' : ''}`, text: l.name }, s), w - l.x - 12, 8));
   }
   xTitle(s, M, w, h, o.xLabel); yTitle(s, M, h, o.yLabel);
   node.dataset.drawn = '1';
@@ -108,7 +131,7 @@ function line(node, o) {
 function dots(node, o) {
   const rowH = 36;
   const w = Math.max(280, node.clientWidth || 600);
-  const M = { t: 8, r: 24, b: 50, l: Math.min(210, w * 0.4) + 22 };
+  const M = { t: 34, r: 24, b: 50, l: Math.min(210, w * 0.4) + 22 };
   const h = M.t + M.b + rowH * o.rows.length;
   const s = svgRoot(node, w, h, o.title);
   const lo = Math.min(0, ...o.rows.map(r => r.lo ?? r.value)), hi = Math.max(0, ...o.rows.map(r => r.hi ?? r.value));
@@ -122,14 +145,18 @@ function dots(node, o) {
   el('line', { x1: X(0), x2: X(0), y1: M.t, y2: h - M.b, style: 'stroke:var(--chart-axis);stroke-width:1.4' }, s);
   o.rows.forEach((r, i) => {
     const y = M.t + rowH * i + rowH / 2;
-    el('text', { x: M.l - 14, y: y + 4, 'text-anchor': 'end', style: r.muted ? '' : 'fill:var(--band-ink);font-size:13px', text: r.label }, s);
+    fit(el('text', { x: M.l - 14, y: y + 4, 'text-anchor': 'end', style: r.muted ? '' : 'fill:var(--band-ink);font-size:13px', text: r.label }, s), M.l - 18);
     const col = r.color || (r.muted ? 'var(--c-mid)' : 'var(--c-strong)');
     if (r.lo !== undefined) el('line', { x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, style: `stroke:${col};stroke-width:2.2;stroke-linecap:round` }, s);
     const c = el('circle', { cx: X(r.value), cy: y, r: 6, style: `fill:${r.hollow ? 'var(--band-bg)' : col};stroke:${col};stroke-width:2` }, s);
     bindTip(c, `<b>${esc(r.label)}</b><br>${r.value > 0 ? '+' : ''}${fmt(r.value, 2)} pts` + (r.lo !== undefined ? `<br>95% range: ${fmt(r.lo, 2)} to ${fmt(r.hi, 2)}` : '') + (r.note ? `<br>${esc(r.note)}` : ''));
   });
   xTitle(s, M, w, h, o.xLabel);
-  el('text', { x: M.l - 14, y: h - 6, 'text-anchor': 'end', class: 'axis-title', text: o.yLabel }, s);
+  // row-axis title sits at the top of the label column, like a column heading
+  fit(el('text', { x: M.l - 14, y: 16, 'text-anchor': 'end', class: 'axis-title', text: o.yLabel }, s), M.l - 18);
+  // which side of zero is which (only where there's room)
+  if (X(0) - M.l > 130) el('text', { x: X(0) - 8, y: 16, 'text-anchor': 'end', class: 'axis-title', text: o.leftHint || '← less short sleep' }, s);
+  if (w - M.r - X(0) > 130) el('text', { x: X(0) + 8, y: 16, 'text-anchor': 'start', class: 'axis-title', text: o.rightHint || 'more short sleep →' }, s);
 }
 
 // ---------- grouped vertical bars ----------
