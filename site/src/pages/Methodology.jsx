@@ -36,22 +36,22 @@ export default function Methodology() {
               </div>
               <div className="table-row" role="row">
                 <div className="table-cell" role="cell">Sleep</div>
-                <div className="table-cell" role="cell">CDC’s Behavioral Risk Factor Surveillance System (<Link to="/glossary#brfss">BRFSS</Link>), a yearly phone survey of U.S. adults</div>
+                <div className="table-cell" role="cell">CDC’s <a href="https://www.cdc.gov/brfss/annual_data/annual_data.htm" target="_blank" rel="noopener noreferrer">Behavioral Risk Factor Surveillance System</a> (<Link to="/glossary#brfss">BRFSS</Link>), a yearly phone survey of U.S. adults</div>
                 <div className="table-cell" role="cell">2013, 2014, 2016, 2018, 2020, 2022</div>
               </div>
               <div className="table-row" role="row">
                 <div className="table-cell" role="cell">State bills</div>
-                <div className="table-cell" role="cell">LegiScan bill datasets for 767 legislative sessions in all 50 states and DC</div>
+                <div className="table-cell" role="cell"><a href="https://legiscan.com/datasets" target="_blank" rel="noopener noreferrer">LegiScan bill datasets</a> for 767 legislative sessions in all 50 states and DC</div>
                 <div className="table-cell" role="cell">2011–2023</div>
               </div>
               <div className="table-row" role="row">
                 <div className="table-cell" role="cell">Labor laws</div>
-                <div className="table-cell" role="cell">Start dates coded by hand from KFF, A Better Balance and NCSL; minimum wages from Vaghul &amp; Zipperer</div>
+                <div className="table-cell" role="cell">Start dates coded by hand from <a href="https://www.kff.org/" target="_blank" rel="noopener noreferrer">KFF</a>, <a href="https://www.abetterbalance.org/" target="_blank" rel="noopener noreferrer">A Better Balance</a> and <a href="https://www.ncsl.org/" target="_blank" rel="noopener noreferrer">NCSL</a>; minimum wages from <a href="https://github.com/benzipperer/historicalminwage" target="_blank" rel="noopener noreferrer">Vaghul &amp; Zipperer</a></div>
                 <div className="table-cell" role="cell">2013–2022</div>
               </div>
               <div className="table-row" role="row">
                 <div className="table-cell" role="cell">Politics</div>
-                <div className="table-cell" role="cell">MIT Election Data and Science Lab presidential returns</div>
+                <div className="table-cell" role="cell"><a href="https://doi.org/10.7910/DVN/42MVDX" target="_blank" rel="noopener noreferrer">MIT Election Data and Science Lab</a> presidential returns</div>
                 <div className="table-cell" role="cell">2020</div>
               </div>
             </div>
@@ -76,7 +76,7 @@ export default function Methodology() {
           <div className="col-paper">
             <h2 className="section-heading"><Mask>The steps</Mask></h2>
             <ol className="steps">
-              <li className="fade-up"><div><p className="step-title">Count short sleep</p><p className="step-body">The survey asks, “On average, how many hours of sleep do you get in a 24-hour period?” Under 7 hours counts as <Link to="/glossary#short-sleep">short sleep</Link>, the CDC’s cutoff. 5 hours or less counts as very short.</p></div></li>
+              <li className="fade-up"><div><p className="step-title">Count short sleep</p><p className="step-body">The survey asks, “On average, how many hours of sleep do you get in a 24-hour period?” Under 7 hours counts as <Link to="/glossary#short-sleep">short sleep</Link>, the <a href="https://doi.org/10.15585/mmwr.mm6506a1" target="_blank" rel="noopener noreferrer">CDC’s cutoff</a>. 5 hours or less counts as very short.</p></div></li>
               <li className="fade-up"><div><p className="step-title">Weight every answer</p><p className="step-body">Each person has a <Link to="/glossary#survey-weight">survey weight</Link>, so the totals match each state’s real adult population.</p></div></li>
               <li className="fade-up"><div><p className="step-title">Compare like with like</p><p className="step-body">States differ in who lives there. We <Link to="/glossary#adjusted-rate">adjusted</Link> each state’s rate for age, sex, race, education, income and job type, so we compare similar people.</p></div></li>
               <li className="fade-up"><div><p className="step-title">Score each state’s protections</p><p className="step-body">One point each for paid sick leave, paid family leave, a minimum wage at least $1 above the federal $7.25, and no right-to-work law (0–4). A law counts if it was in effect by July 1 of the survey year.</p></div></li>
