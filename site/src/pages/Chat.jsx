@@ -140,6 +140,17 @@ export default function Chat() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // claude.ai-style: on this page the site header and the "New chat" row stay pinned at the top
+  useEffect(() => {
+    const root = document.documentElement, hdr = document.querySelector('.site-header');
+    root.classList.add('chat-route');
+    const measure = () => root.style.setProperty('--hdr', (hdr ? hdr.offsetHeight : 50) + 'px');
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' && hdr ? new ResizeObserver(measure) : null;
+    ro?.observe(hdr);
+    return () => { ro?.disconnect(); root.classList.remove('chat-route'); root.style.removeProperty('--hdr'); };
+  }, []);
+
   // grow the input with its text (up to ~8 lines)
   useLayoutEffect(() => {
     const el = field.current;
