@@ -27,10 +27,16 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path.split("?")[0] != "/api/chat":
             return self.send_error(404)
         try:
-            n = int(self.headers.get("Content-Length") or 0)
-            body = json.loads(self.rfile.read(n) or b"{}")
-            status, payload = chat.handle_chat(body)
-        except json.JSONDecodeError:
+            bad = chat.check_request(self.headers)
+            if bad:
+                status, payload = bad
+            else:
+                n = int(self.headers.get("Content-Length") or 0)
+                if n < 0 or n > 64_000:
+                    raise ValueError("bad length")
+                body = json.loads(self.rfile.read(n) or b"{}")
+                status, payload = chat.handle_chat(body, ip=self.client_address[0])
+        except (ValueError, json.JSONDecodeError):
             status, payload = 400, {"error": "Invalid JSON."}
         data = json.dumps(payload, ensure_ascii=False).encode()
         self.send_response(status)

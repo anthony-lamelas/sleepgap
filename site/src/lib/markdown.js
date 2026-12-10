@@ -17,6 +17,7 @@ export function md(text) {
     if (!table.length) return;
     const rows = table.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r))
       .map(r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim())));
+    if (!rows.length) { table = []; return; }   // only separator lines: nothing to show
     out += '<table><thead><tr>' + rows[0].map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>' +
       rows.slice(1).map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
     table = [];

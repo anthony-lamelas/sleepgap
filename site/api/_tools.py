@@ -1,5 +1,6 @@
 """Read-only tools the chat model can call. Pure Python over small precomputed tables in api/_data
 (built by scripts/build_semantic.py and scripts/build_glossary.py). No microdata; cells with n < 50 are suppressed."""
+import math
 import gzip
 import json
 import os
@@ -7,7 +8,7 @@ import re
 from functools import lru_cache
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_data")
-MAX_ROWS = 120
+MAX_ROWS = 60
 
 STATES = ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME",
           "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
@@ -281,6 +282,12 @@ def make_chart(type, title, x_label, y_label, series, charts_out):
             try:
                 y = float(p[1])
             except (TypeError, ValueError):
+                continue
+            if not math.isfinite(y) or abs(y) > 1e12:      # NaN/Infinity aren't valid JSON; huge values hang the axis maths
+                continue
+            if isinstance(p[0], bool):
+                continue
+            if isinstance(p[0], (int, float)) and (not math.isfinite(p[0]) or abs(p[0]) > 1e12):
                 continue
             x = p[0] if isinstance(p[0], (int, float)) else str(p[0])[:40]
             item = [x, round(y, 3)]

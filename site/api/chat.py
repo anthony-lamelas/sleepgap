@@ -1,16 +1,25 @@
 """POST /api/chat — answers questions about this project's data with Claude + read-only tools.
 
 Request:  {"messages": [{"role": "user"|"assistant", "content": "<plain text>"}, ...]}  (last one is the user's question)
-Response: {"text": "<markdown-lite>", "charts": [chart spec, ...], "remaining": <int|null>}
+         Earlier assistant messages must carry the "sig" the server returned with them, or they are dropped.
+Response: {"text": "<markdown-lite>", "charts": [chart spec, ...], "sig": "<signature of text>"}
 
-Nothing is logged or stored: no conversation text is written anywhere. The only state is a per-day counter.
+Nothing is logged or stored: no conversation text is written anywhere. The only state is per-day counters
+(questions overall, questions per hashed visitor IP, and estimated dollars spent) that expire after two days.
+
+Abuse limits, all per UTC day: CHAT_DAILY_CAP questions overall (default 300), CHAT_IP_CAP per visitor (default 20),
+and CHAT_DAILY_BUDGET_USD estimated model spend (default 10). If the shared counter is unreachable the chat
+refuses rather than running uncounted.
 Env: ANTHROPIC_API_KEY (required), KV_REST_API_URL/KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL/UPSTASH_REDIS_REST_TOKEN
-(optional, for a shared daily cap), CHAT_DAILY_CAP (default 300).
+(required on Vercel; local dev falls back to an in-memory counter), CHAT_ALLOWED_ORIGINS (optional, comma-separated).
 """
 import datetime
+import hashlib
+import hmac
 import json
 import os
 import sys
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler
 
@@ -19,10 +28,17 @@ import _tools  # noqa: E402
 
 MODEL = "claude-sonnet-5-5"
 DAILY_CAP = int(os.environ.get("CHAT_DAILY_CAP", "300"))
-MAX_TURNS_SENT = 12        # prior messages kept from the browser
-MAX_QUESTION_CHARS = 800
-MAX_HISTORY_CHARS = 4000   # per earlier message
-MAX_ITERATIONS = 8         # model <-> tool round trips per question
+IP_CAP = int(os.environ.get("CHAT_IP_CAP", "20"))
+DAILY_BUDGET_USD = float(os.environ.get("CHAT_DAILY_BUDGET_USD", "10"))
+# Conservative (high) per-million-token prices used only to estimate spend against the daily budget.
+PRICE_PER_MTOK = {"input": 3.0, "cache_write": 3.75, "cache_read": 0.3, "output": 15.0}
+MAX_TURNS_SENT = 6         # messages kept from the browser, including the new question
+MAX_QUESTION_CHARS = 800   # the new question, and any earlier user message
+MAX_ANSWER_CHARS = 1500    # each earlier assistant message
+MAX_TOTAL_CHARS = 6000     # whole conversation sent to the model
+MAX_ITERATIONS = 5         # model <-> tool round trips per question
+MAX_TOOL_CALLS = 4         # tool calls run per model turn
+MAX_TOKENS = 4000          # per model call (thinking + answer)
 
 SYSTEM = """You are the data guide on "SleepGap", a student research website (NYU, course CAMS-UA 170 "While You Were Sleeping") about U.S. state policy and sleep. Visitors are curious non-experts.
 
@@ -46,8 +62,14 @@ OFF-TOPIC: If a question isn't about this project's sleep, policy, or bill data 
 FORMAT: plain text with optional **bold**, "- " bullets, numbered lists, small Markdown tables, and [text](https://...) links. No headings, no code blocks."""
 
 
-# ---------------------------------------------------------------- daily cap
-_local_count = {}
+# ---------------------------------------------------------------- limits
+class Refused(Exception):
+    def __init__(self, status, message):
+        super().__init__(message)
+        self.status, self.message = status, message
+
+
+_mem = {}   # local-dev stand-in for the shared counter
 
 
 def _kv():
@@ -56,25 +78,113 @@ def _kv():
     return (url.rstrip("/"), tok) if url and tok else (None, None)
 
 
-def take_quota():
-    """Count one question against today's cap (UTC day). Returns (allowed, remaining)."""
-    key = "wyws:chat:" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+def _run(cmds):
+    """Run Redis commands on the shared counter (Upstash REST pipeline). Raises Refused if it can't be reached."""
     url, tok = _kv()
-    if url:
-        try:
-            req = urllib.request.Request(
-                url + "/pipeline", method="POST",
-                data=json.dumps([["INCR", key], ["EXPIRE", key, "172800"]]).encode(),
-                headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=5) as r:
-                n = int(json.loads(r.read())[0]["result"])
-        except Exception:
-            n = None  # counter unreachable: fall through to per-instance count
-        if n is not None:
-            return n <= DAILY_CAP, max(DAILY_CAP - n, 0)
-    _local_count[key] = _local_count.get(key, 0) + 1
-    n = _local_count[key]
-    return n <= DAILY_CAP, max(DAILY_CAP - n, 0)
+    if not url:
+        if os.environ.get("VERCEL"):            # deployed without a counter: don't run uncounted
+            raise Refused(503, "The chat is temporarily unavailable. Please try again later.")
+        out = []
+        for c in cmds:                          # local dev only
+            if c[0] in ("INCR", "INCRBY"):
+                _mem[c[1]] = _mem.get(c[1], 0) + (int(c[2]) if c[0] == "INCRBY" else 1)
+                out.append(_mem[c[1]])
+            elif c[0] == "GET":
+                out.append(_mem.get(c[1]))
+            else:
+                out.append(1)
+        return out
+    try:
+        req = urllib.request.Request(
+            url + "/pipeline", method="POST", data=json.dumps(cmds).encode(),
+            headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return [x.get("result") for x in json.loads(r.read())]
+    except Exception:
+        raise Refused(503, "The chat is temporarily unavailable. Please try again later.") from None
+
+
+def _day():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+
+
+def _visitor(ip, day):
+    """Hashed with the day, so stored keys can't be turned back into IPs or linked across days."""
+    return hashlib.sha256(f"{day}|{ip or 'unknown'}".encode()).hexdigest()[:20]
+
+
+def take_quota(ip=None):
+    """Count one question against today's limits, or raise Refused. Per-visitor and budget checks come first,
+    so one visitor hammering the endpoint can't use up the shared daily cap."""
+    day = _day()
+    ttl = "172800"
+    vkey, spend_key = f"wyws:ip:{_visitor(ip, day)}", f"wyws:usd:{day}"
+    spent, mine, _ = _run([["GET", spend_key], ["INCR", vkey], ["EXPIRE", vkey, ttl]])
+    if int(spent or 0) >= DAILY_BUDGET_USD * 1_000_000:
+        raise Refused(429, "The chat has reached today's limit. Please try again tomorrow.")
+    if int(mine) > IP_CAP:
+        raise Refused(429, f"You've asked {IP_CAP} questions today, which is the daily limit per visitor. Please come back tomorrow.")
+    key = f"wyws:chat:{day}"
+    n, _ = _run([["INCR", key], ["EXPIRE", key, ttl]])
+    if int(n) > DAILY_CAP:
+        raise Refused(429, f"We've hit today's limit of {DAILY_CAP} questions. Please try again tomorrow.")
+
+
+def record_spend(usage):
+    """Add one model call's estimated cost (in micro-dollars) to today's total. Best effort."""
+    if usage is None:
+        return
+    g = lambda k: getattr(usage, k, 0) or 0
+    usd = (g("input_tokens") * PRICE_PER_MTOK["input"] + g("cache_creation_input_tokens") * PRICE_PER_MTOK["cache_write"]
+           + g("cache_read_input_tokens") * PRICE_PER_MTOK["cache_read"] + g("output_tokens") * PRICE_PER_MTOK["output"])
+    key = f"wyws:usd:{_day()}"
+    try:
+        _run([["INCRBY", key, str(int(usd))], ["EXPIRE", key, "172800"]])   # tokens x $/Mtok = micro-dollars
+    except Refused:
+        pass
+
+
+# ---------------------------------------------------------------- request checks
+def _allowed_origins():
+    out = {"https://sleepgap.vercel.app"}
+    for var in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        if os.environ.get(var):
+            out.add("https://" + os.environ[var])
+    out.update(o.strip() for o in os.environ.get("CHAT_ALLOWED_ORIGINS", "").split(",") if o.strip())
+    return out
+
+
+def check_request(headers):
+    """Only accept JSON posted by this site's own pages. Returns (status, payload) to reject, or None.
+    Requiring application/json forces a CORS preflight (which we never approve), so other websites can't
+    make visitors' browsers spend the quota."""
+    ctype = (headers.get("Content-Type") or "").split(";")[0].strip().lower()
+    if ctype != "application/json":
+        return 415, {"error": "Send JSON (Content-Type: application/json)."}
+    if headers.get("Sec-Fetch-Site") not in (None, "same-origin"):
+        return 403, {"error": "Forbidden."}
+    origin = headers.get("Origin")
+    if origin:
+        host = urllib.parse.urlsplit(origin).hostname or ""
+        if origin not in _allowed_origins() and host not in ("localhost", "127.0.0.1"):
+            return 403, {"error": "Forbidden."}
+    return None
+
+
+def client_ip(headers, fallback=None):
+    """Vercel sets x-real-ip / x-forwarded-for itself (clients can't override them there)."""
+    ip = headers.get("X-Real-IP") or (headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+    return ip or fallback
+
+
+# ---------------------------------------------------------------- signed history
+def _sig_key():
+    # Derived from a server-only secret, so browsers can't forge it; never sent anywhere.
+    return hashlib.sha256(b"sleepgap-history-v1|" + os.environ.get("ANTHROPIC_API_KEY", "").encode()).digest()
+
+
+def sign(text):
+    return hmac.new(_sig_key(), text.encode("utf-8"), hashlib.sha256).hexdigest()[:32]
 
 
 # ---------------------------------------------------------------- input
@@ -90,19 +200,32 @@ def clean_messages(body):
     for m in msgs[-MAX_TURNS_SENT:]:
         if not isinstance(m, dict) or m.get("role") not in ("user", "assistant") or not isinstance(m.get("content"), str):
             raise BadRequest("Each message needs a role (user/assistant) and text content.")
-        text = m["content"].strip()[:MAX_HISTORY_CHARS]
+        if m["role"] == "assistant":
+            # only answers this server actually gave can be replayed as history
+            if not isinstance(m.get("sig"), str) or not hmac.compare_digest(m["sig"], sign(m["content"])):
+                continue
+            text = m["content"].strip()[:MAX_ANSWER_CHARS]
+        else:
+            text = m["content"].strip()
         if not text:
             continue
         if out and out[-1]["role"] == m["role"]:          # merge same-role neighbours
             out[-1]["content"] += "\n\n" + text
         else:
             out.append({"role": m["role"], "content": text})
-    while out and out[0]["role"] != "user":
-        out.pop(0)
     if not out or out[-1]["role"] != "user":
         raise BadRequest("The last message must be your question.")
     if len(out[-1]["content"]) > MAX_QUESTION_CHARS:
         raise BadRequest(f"Please keep questions under {MAX_QUESTION_CHARS} characters.")
+    for m in out[:-1]:
+        if m["role"] == "user":
+            m["content"] = m["content"][:MAX_QUESTION_CHARS * 2]
+    while len(out) > 1 and (out[0]["role"] != "user" or sum(len(m["content"]) for m in out) > MAX_TOTAL_CHARS):
+        out.pop(0)                                        # drop oldest turns until it fits
+    while out and out[0]["role"] != "user":
+        out.pop(0)
+    if not out:
+        raise BadRequest("The last message must be your question.")
     return out
 
 
@@ -125,13 +248,14 @@ def answer(messages, client=None):
             model=MODEL,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
-            max_tokens=8000,
+            max_tokens=MAX_TOKENS,
             thinking={"type": "adaptive"},
             output_config={"effort": "medium"},
             system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             tools=_tools.TOOLS,
             messages=convo,
         )
+        record_spend(getattr(resp, "usage", None))
         texts = [b.text for b in resp.content if getattr(b, "type", None) == "text" and b.text.strip()]
         if resp.stop_reason == "refusal":
             return {"text": "I can't help with that one. I can answer questions about sleep, state labor laws, and state bills in this project's data.", "charts": []}
@@ -139,8 +263,11 @@ def answer(messages, client=None):
             break
         convo.append({"role": "assistant", "content": resp.content})   # unchanged, incl. thinking/fallback blocks
         results = []
-        for b in resp.content:
-            if getattr(b, "type", None) != "tool_use":
+        calls = [b for b in resp.content if getattr(b, "type", None) == "tool_use"]
+        for i, b in enumerate(calls):
+            if i >= MAX_TOOL_CALLS:
+                results.append({"type": "tool_result", "tool_use_id": b.id, "is_error": True,
+                                "content": f"Not run: at most {MAX_TOOL_CALLS} tool calls per step. Combine or narrow your requests."})
                 continue
             try:
                 out = _tools.run_tool(b.name, b.input, charts)
@@ -154,7 +281,7 @@ def answer(messages, client=None):
     return {"text": text, "charts": charts}
 
 
-def handle_chat(body, client=None):
+def handle_chat(body, client=None, ip=None):
     """Returns (status, payload). Shared by the Vercel handler and the local dev server."""
     try:
         messages = clean_messages(body)
@@ -162,9 +289,10 @@ def handle_chat(body, client=None):
         return 400, {"error": str(e)}
     if client is None and not os.environ.get("ANTHROPIC_API_KEY"):
         return 503, {"error": "The chat isn't switched on yet (no API key configured)."}
-    allowed, remaining = take_quota()
-    if not allowed:
-        return 429, {"error": f"We've hit today's limit of {DAILY_CAP} questions. Please try again tomorrow."}
+    try:
+        take_quota(ip)
+    except Refused as e:
+        return e.status, {"error": e.message}
     try:
         out = answer(messages, client)
     except Exception as e:
@@ -175,7 +303,7 @@ def handle_chat(body, client=None):
             return 504, {"error": "That took too long. Please try again, or ask something narrower."}
         print(f"chat error: {type(e).__name__} {status}", file=sys.stderr)   # no message content logged
         return 500, {"error": "Something went wrong. Please try again."}
-    out["remaining"] = remaining
+    out["sig"] = sign(out["text"])
     return 200, out
 
 
@@ -190,14 +318,17 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
+        bad = check_request(self.headers)
+        if bad:
+            return self._send(*bad)
         try:
             n = int(self.headers.get("Content-Length") or 0)
-            if n > 64_000:
+            if n < 0 or n > 64_000:
                 return self._send(413, {"error": "Request too large."})
             body = json.loads(self.rfile.read(n) or b"{}")
         except (ValueError, json.JSONDecodeError):
             return self._send(400, {"error": "Invalid JSON."})
-        self._send(*handle_chat(body))
+        self._send(*handle_chat(body, ip=client_ip(self.headers, self.client_address[0])))
 
     def do_GET(self):
         self._send(405, {"error": "Use POST."})

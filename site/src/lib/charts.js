@@ -33,7 +33,9 @@ function niceTicks(min, max, count) {
   const err = step0 / mag;
   const step = (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1) * mag;
   const out = [];
-  for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(10));
+  if (!isFinite(min) || !isFinite(max) || !(step > 0)) return out;
+  // stop after 50 ticks, or if the step is too small to move v (huge values): otherwise this never ends
+  for (let v = Math.ceil(min / step) * step; v <= max + 1e-9 && out.length < 50 && v + step !== v; v += step) out.push(+v.toFixed(10));
   return out;
 }
 function fmt(v, d) { return Number(v).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: d }); }
