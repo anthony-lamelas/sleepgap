@@ -30,4 +30,9 @@ describe('markdown-lite', () => {
   it('esc handles quotes', () => {
     expect(esc(`"'&`)).toBe('&quot;&#39;&amp;');
   });
+  it('bold markers cannot end up inside a link href', () => {
+    const out = md('[x](https://a.example/**b**)');
+    expect(out).not.toMatch(/href="[^"]*<strong>/);
+    expect(md('**[site](https://a.example/p)**')).toContain('<strong><a href="https://a.example/p"');
+  });
 });

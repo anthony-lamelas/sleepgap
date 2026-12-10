@@ -295,5 +295,78 @@ class SiteGuide(unittest.TestCase):
             self.assertIn(f'[CHART] "{t}"', chat.SITE_GUIDE, f"site guide is stale: {t}")
 
 
+class SecurityReview2(unittest.TestCase):
+    def setUp(self):
+        chat._mem.clear()
+        self._env = {k: os.environ.pop(k, None) for k in ("KV_REST_API_URL", "KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_URL",
+                                                          "UPSTASH_REDIS_REST_TOKEN", "VERCEL")}
+
+    def tearDown(self):
+        chat._mem.clear()
+        for k, v in self._env.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+
+    def test_ipv6_counted_per_64(self):
+        for i in range(chat.IP_CAP):
+            chat.take_quota(f"2001:db8:1:2::{i + 1:x}")
+        with self.assertRaises(chat.Refused):
+            chat.take_quota("2001:db8:1:2::ffff")          # same /64, new address
+        chat.take_quota("2001:db8:1:3::1")                  # different /64 is fine
+
+    def test_reserve_blocks_bursts_and_is_released(self):
+        n = int(chat.DAILY_BUDGET_USD / chat.RESERVE_USD)
+        for i in range(n):
+            chat.take_quota(f"10.0.{i // 200}.{i % 200}")   # n questions all in flight at once
+        with self.assertRaises(chat.Refused) as e:
+            chat.take_quota("10.9.9.9")
+        self.assertEqual(e.exception.status, 429)
+        for _ in range(n):
+            chat.release_reserve()
+        self.assertEqual(chat._mem[f"wyws:usd:{chat._day()}"], 0)
+
+    def test_handle_chat_releases_reserve(self):
+        client = FakeClient([NS(stop_reason="end_turn", content=[text_block("ok")], model="claude-sonnet-5-5",
+                                usage=NS(input_tokens=1000, output_tokens=100, cache_creation_input_tokens=0, cache_read_input_tokens=0))])
+        status, _ = chat.handle_chat({"messages": [{"role": "user", "content": "hi"}]}, client=client, ip="1.2.3.4")
+        self.assertEqual(status, 200)
+        self.assertLess(chat._mem[f"wyws:usd:{chat._day()}"], int(chat.RESERVE_USD * 1e6))
+
+    def test_budget_checked_before_each_model_call(self):
+        chat._mem[f"wyws:usd:{chat._day()}"] = int(chat.DAILY_BUDGET_USD * 1e6) + 1
+        client = FakeClient([])
+        out = chat.answer([{"role": "user", "content": "hi"}], client)
+        self.assertIn("limit", out["text"])
+        self.assertEqual(client.calls, [])                  # no model call made
+
+    def test_fallback_attempts_all_counted_and_priced_high(self):
+        u = NS(input_tokens=1, output_tokens=1, iterations=[
+            {"model": "claude-sonnet-5-5", "input_tokens": 1_000_000, "output_tokens": 0},
+            {"model": "claude-other", "input_tokens": 1_000_000, "output_tokens": 0}])
+        self.assertEqual(chat.estimate_usd_micro(u), int((chat.PRICE_PER_MTOK["input"] + chat.PRICE_OTHER_MTOK["input"]) * 1e6))
+
+    def test_non_ascii_sig_is_dropped_not_crash(self):
+        out = chat.clean_messages({"messages": [{"role": "assistant", "content": "x", "sig": "é"},
+                                                {"role": "user", "content": "q"}]})
+        self.assertEqual(out, [{"role": "user", "content": "q"}])
+
+    def test_localhost_origin_rejected_on_vercel(self):
+        h = {"Content-Type": "application/json", "Origin": "http://localhost:5173"}
+        self.assertIsNone(chat.check_request(h))
+        os.environ["VERCEL"] = "1"
+        self.assertEqual(chat.check_request(h)[0], 403)
+
+    def test_bad_counter_reply_is_503(self):
+        orig = chat._run
+        chat._run = lambda cmds: [None] * len(cmds) if cmds[0][0] == "GET" else ["oops"] * len(cmds)
+        try:
+            with self.assertRaises(chat.Refused) as e:
+                chat.take_quota("1.1.1.1")
+            self.assertEqual(e.exception.status, 503)
+        finally:
+            chat._run = orig
+
+
 if __name__ == "__main__":
     unittest.main()

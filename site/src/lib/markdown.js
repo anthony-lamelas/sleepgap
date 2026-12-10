@@ -5,8 +5,9 @@ export function esc(s) {
 
 function inline(s) {
   return esc(s)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    // links first (URL can't contain * or <), so bold markers can't land inside an href
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)*<]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 }
 
 export function md(text) {

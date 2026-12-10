@@ -60,7 +60,7 @@ function xTitle(s, M, w, h, label) {
   if (!t.getComputedTextLength) return;
   if (t.getComputedTextLength() > w - M.l - M.r) t.setAttribute('x', w / 2);   // use the full width
   if (t.getComputedTextLength() > w - 8) {                                     // still too long: two lines
-    const words = label.split(' '), mid = Math.ceil(words.length / 2);
+    const words = String(label ?? '').split(' '), mid = Math.ceil(words.length / 2);
     t.textContent = '';
     // second line keeps the usual baseline; the first sits one line above it (still below the tick labels)
     [words.slice(0, mid).join(' '), words.slice(mid).join(' ')].forEach((line, i) =>
