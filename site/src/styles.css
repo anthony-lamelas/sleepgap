@@ -209,7 +209,7 @@ html[data-theme="dark"] .moon-z { background-image: url(/img/z-light.png); }
 .f-note { margin-top: 22px; max-width: 600px; font-size: 18px; line-height: 24px; letter-spacing: -0.4px; }
 .f-note + .f-note { margin-top: 10px; }
 .f-small { margin-top: 14px; font-size: 14px; line-height: 19px; color: var(--band-muted); max-width: 660px; }
-.f-note a, .f-small a, .step-body a, .glossary-def a, .source-row a, .plain-list a { border-bottom: 1px solid currentColor; }
+.f-note a, .f-small a, .step-body a, .glossary-def a, .source-row a, .plain-list a, .table-cell a { border-bottom: 1px solid currentColor; }
 .chart-wrap { margin-top: 44px; }
 .chart-title { font-size: 17px; line-height: 21px; letter-spacing: -0.4px; }
 .chart-sub { font-family: 'Roboto Mono', monospace; font-size: 11px; color: var(--band-muted); margin: 3px 0 12px; }
@@ -237,6 +237,9 @@ html[data-theme="dark"] .moon-z { background-image: url(/img/z-light.png); }
 .bill-list { list-style: none; margin-top: 18px; }
 .bill-list li { padding: 10px 0; border-bottom: 1px solid var(--band-rule); font-size: 15px; line-height: 20px; display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
 .bill-list .mono { font-size: 11px; color: var(--band-muted); padding-top: 3px; }
+.bill-list a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); transition: text-decoration-color 150ms ease; }
+.bill-list a:hover, .bill-list a:focus-visible { text-decoration-color: currentColor; }
+.bill-list a::after { content: " ↗"; font-size: 0.85em; opacity: 0.7; }
 
 /* ---------- methodology / glossary / sources ---------- */
 .table-grid { margin-top: 45px; width: 100%; }
