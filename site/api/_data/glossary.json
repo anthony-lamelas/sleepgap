@@ -16,36 +16,13 @@
 },
 {
 "id": "association",
-"term": "Association",
-"definition": "When two things move together. It doesn’t say which causes which, or whether something else causes both.",
-"see": "causation"
+"term": "Association vs. causation",
+"definition": "An association means two things move together. Causation means one actually makes the other happen. This site shows associations: laws and sleep moving together, not proof that the laws changed anyone’s sleep. Showing cause usually takes an experiment or a very strong natural comparison."
 },
 {
 "id": "brfss",
 "term": "BRFSS",
-"definition": "The Behavioral Risk Factor Surveillance System: the CDC’s yearly phone survey of more than 400,000 U.S. adults about health habits, including sleep."
-},
-{
-"id": "causation",
-"term": "Causation",
-"definition": "When one thing actually makes another happen. Showing it usually takes an experiment or a very strong natural comparison.",
-"see": "association"
-},
-{
-"id": "cdc",
-"term": "CDC",
-"definition": "The Centers for Disease Control and Prevention, the U.S. public health agency that runs the BRFSS.",
-"see": "brfss"
-},
-{
-"id": "census-division",
-"term": "Census division",
-"definition": "One of nine regional groups of states set by the U.S. Census Bureau, like New England or the Mountain states. We used them to compare states with their neighbors."
-},
-{
-"id": "circadian-rhythm",
-"term": "Circadian rhythm",
-"definition": "The body’s roughly 24-hour internal clock, set mainly by light, that controls when we feel sleepy and alert."
+"definition": "The Behavioral Risk Factor Surveillance System: a yearly phone survey of more than 400,000 U.S. adults about health habits, including sleep. It is run by the CDC (Centers for Disease Control and Prevention), the U.S. public health agency."
 },
 {
 "id": "correlation",
@@ -57,11 +34,6 @@
 "term": "Daylight saving time (DST)",
 "definition": "Moving clocks an hour ahead in spring and back in fall. “Permanent DST” would keep the later summer clock all year.",
 "see": "standard-time"
-},
-{
-"id": "divergence",
-"term": "Divergence",
-"definition": "When groups that started out similar move apart over time."
 },
 {
 "id": "enacted-bill",
@@ -109,12 +81,6 @@
 "definition": "The lowest hourly pay allowed by law. The federal minimum has been $7.25 since 2009; many states set a higher one."
 },
 {
-"id": "p-value",
-"term": "p-value",
-"definition": "The chance of seeing a result at least this big if there were really no link. Under 0.05 usually means luck is an unlikely explanation.",
-"see": "statistically-significant"
-},
-{
 "id": "paid-family-leave",
 "term": "Paid family leave",
 "definition": "Paid time off, usually through a state insurance program, to care for a new child or a seriously ill family member."
@@ -137,28 +103,17 @@
 {
 "id": "permutation-test",
 "term": "Permutation test",
-"definition": "A check for luck: shuffle which state had which law history many times and see how often the shuffled data shows a link as big as the real one.",
-"see": "p-value"
+"definition": "A check for luck: shuffle which state had which law history many times and see how often the shuffled data shows a link as big as the real one."
 },
 {
 "id": "placebo-test",
 "term": "Placebo test (check group)",
-"definition": "Running the same analysis on a group the policy shouldn’t affect, like retirees for labor laws. A big effect there would be a warning sign."
+"definition": "Running the same analysis on a group the policy shouldn’t affect. Ours is retirees (survey answerers who say they are retired): they mostly don’t work, so labor laws shouldn’t change their sleep. A big link there would be a warning sign."
 },
 {
 "id": "pre-trend",
 "term": "Pre-trend",
 "definition": "A change that was already happening before a policy started. It makes it harder to credit the policy."
-},
-{
-"id": "regression",
-"term": "Regression",
-"definition": "A statistical method that estimates how one thing changes with another while holding other factors steady."
-},
-{
-"id": "retiree",
-"term": "Retiree",
-"definition": "A survey respondent who says they are retired. Our check group for labor laws."
 },
 {
 "id": "right-to-work",
@@ -178,28 +133,13 @@
 {
 "id": "short-sleep",
 "term": "Short sleep",
-"definition": "Sleeping less than 7 hours in 24 hours. Sleep experts recommend at least 7 hours a night for adults."
-},
-{
-"id": "sleep-debt",
-"term": "Sleep debt",
-"definition": "The running gap between the sleep you need and the sleep you get."
-},
-{
-"id": "sleep-duration",
-"term": "Sleep duration",
-"definition": "How many hours someone sleeps in a 24-hour period."
+"definition": "Sleeping less than 7 hours in 24 hours, the CDC’s cutoff; experts recommend at least 7 hours a night for adults. Very short sleep is 5 hours or less. Both come from one survey question: how many hours you sleep in a typical 24 hours."
 },
 {
 "id": "standard-time",
 "term": "Standard time",
 "definition": "The “winter” clock. Sleep doctors favor keeping it all year because it better matches morning light to the body clock.",
 "see": "daylight-saving-time"
-},
-{
-"id": "statistically-significant",
-"term": "Statistically significant",
-"definition": "Unlikely to be due to chance alone, usually p < 0.05. It doesn’t mean big or important."
 },
 {
 "id": "survey-weight",
@@ -215,11 +155,6 @@
 "id": "fixed-effects",
 "term": "Two-way fixed effects",
 "definition": "A method that compares each state only with itself over time and removes anything that hit every state in the same year, like a pandemic."
-},
-{
-"id": "very-short-sleep",
-"term": "Very short sleep",
-"definition": "Sleeping 5 hours or less in 24 hours."
 },
 {
 "id": "wage-worker",
