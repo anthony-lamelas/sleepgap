@@ -19,7 +19,7 @@ export default function Methodology() {
             </h1>
             <p className="page-intro fade-up">Four datasets, a few careful comparisons, and some honest limits.</p>
             <nav className="jump-nav fade-up" aria-label="Sections on this page">
-              <a href="#data">The data</a><a href="#steps">The steps</a><a href="#limits">What it can’t tell us</a>
+              <a href="#data">The data</a><a href="#pipeline">From files to site</a><a href="#steps">The steps</a><a href="#limits">What it can’t tell us</a>
             </nav>
           </div>
         </section>
@@ -60,6 +60,14 @@ export default function Methodology() {
               <p className="display-line fade-up">1.27 million bills</p>
               <p className="display-line fade-up">50 states + DC</p>
             </div>
+            <h3 className="sub-heading is-spaced fade-up" id="pipeline">From raw files to this site</h3>
+            <ul className="plain-list">
+              <li className="fade-up"><Hl>Downloaded.</Hl> CDC survey files one year at a time, keeping only the questions we use, plus the bill, law and election tables. About 460 MB in all.</li>
+              <li className="fade-up"><Hl>Cleaned.</Hl> We turned codes into labels (state numbers into names, job and income codes into groups), dropped impossible sleep answers (under 1 or over 24 hours), and joined six survey years into one file.</li>
+              <li className="fade-up"><Hl>Summed up.</Hl> We worked out weighted rates for every state, year and group, then hid any group with fewer than 50 people so no one can be singled out.</li>
+              <li className="fade-up"><Hl>Published.</Hl> This site and its chat use only those summaries (about 9 MB) and public bill titles. Nobody’s individual survey answers are online.</li>
+              <li className="fade-up"><Hl>Shared.</Hl> Every script is <a href="https://github.com/anthony-lamelas/sleepgap" target="_blank" rel="noopener noreferrer">on GitHub</a>, so anyone can rerun the whole thing.</li>
+            </ul>
           </div>
         </section>
 
