@@ -18,7 +18,7 @@ for i, d in enumerate(sel):
             b[['state','session_id','year_start','year_end','special','session_name','bill_number','status','status_desc','status_date','title','description','committee','last_action','last_action_date']].to_parquet(fn)
             break
         except Exception as e:
-            print('ERR', d['session_id'], e, flush=True); time.sleep(5)
+            print('ERR', d['session_id'], type(e).__name__, flush=True); time.sleep(5)
     if i % 25 == 0: print(i, len(sel), d['state_id'], d['year_start'], flush=True)
     time.sleep(0.3)
 print('DONE')

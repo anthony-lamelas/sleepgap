@@ -21,7 +21,7 @@ const finePointer = () => typeof window !== 'undefined' && !!window.matchMedia?.
 export async function askApi(messages, fetchImpl = fetch, signal) {
   const res = await fetchImpl('/api/chat', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages: messages.slice(-12) }), signal,
+    body: JSON.stringify({ messages: messages.slice(-6) }), signal,
   });
   let data = {};
   try { data = await res.json(); } catch { /* not JSON */ }
@@ -166,7 +166,7 @@ export default function Chat() {
         history.current.pop();
         update(aid, { status: 'error', text: data.error, retry: q });
       } else {
-        history.current.push({ role: 'assistant', content: data.text || '' });
+        history.current.push({ role: 'assistant', content: data.text || '', sig: data.sig });   // server checks sig
         update(aid, { status: 'typing', text: data.text || '', charts: data.charts || [] });
       }
     } catch (e) {

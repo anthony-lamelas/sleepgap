@@ -22,6 +22,11 @@ describe('pages', () => {
     expect(h1()).toContain(heading);
   });
 
+  it('a malformed link hash does not crash the page', () => {
+    at('/glossary#%');
+    expect(h1()).toContain('Glossary');
+  });
+
   it('findings draws all nine charts', () => {
     const { container } = at('/findings');
     expect(container.querySelectorAll('.chart svg')).toHaveLength(9);
@@ -62,11 +67,11 @@ describe('pages', () => {
 describe('chat', () => {
   const reply = (status, body) => vi.fn().mockResolvedValue({ ok: status < 400, status, json: async () => body });
 
-  it('askApi sends at most the last 12 messages', async () => {
+  it('askApi sends at most the last 6 messages', async () => {
     const f = reply(200, { text: 'hi' });
     const msgs = Array.from({ length: 20 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: String(i) }));
     await askApi(msgs, f);
-    expect(JSON.parse(f.mock.calls[0][1].body).messages).toHaveLength(12);
+    expect(JSON.parse(f.mock.calls[0][1].body).messages).toHaveLength(6);
   });
 
   it('askApi explains the daily cap', async () => {
@@ -85,6 +90,18 @@ describe('chat', () => {
     expect(container.querySelector('.chat-chart svg')).not.toBeNull();
     expect(screen.getByText('How did US sleep change?')).toBeTruthy();
     expect(screen.getByRole('button', { name: /New chat/ })).toBeTruthy();
+  });
+
+  it('sends the server signature back with earlier answers', async () => {
+    globalThis.fetch = reply(200, { text: 'First answer.', sig: 'abc123' });
+    at('/chat');
+    fireEvent.click(screen.getAllByRole('button', { name: /Which states got the worst/ })[0]);
+    await waitFor(() => expect(screen.getByText('First answer.')).toBeTruthy());
+    fireEvent.change(screen.getByLabelText('Your question'), { target: { value: 'And the best?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(2));
+    const sent = JSON.parse(globalThis.fetch.mock.calls[1][1].body).messages;
+    expect(sent[1]).toEqual({ role: 'assistant', content: 'First answer.', sig: 'abc123' });
   });
 
   it('shows server errors in the thread', async () => {

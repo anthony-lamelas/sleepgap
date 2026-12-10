@@ -27,4 +27,4 @@ for sid, d in sorted(pick.items()):
         df = pd.DataFrame(recs); df.to_parquet(out)
         print(d['state_id'], df.state.iat[0] if len(df) else '?', len(df), 'tagged', round((df.subjects != '').mean(), 2) if len(df) else 0, flush=True)
     except Exception as e:
-        print('ERR', sid, d['session_id'], e, flush=True)
+        print('ERR', sid, d['session_id'], type(e).__name__, flush=True)  # not str(e): it can contain the API key URL

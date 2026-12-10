@@ -5,6 +5,12 @@ const box = () => document.body.appendChild(document.createElement('div'));
 const axisTitles = node => [...node.querySelectorAll('text.axis-title')].map(t => t.textContent);
 
 describe('chart kit', () => {
+  it('huge values with a tiny spread do not hang the axis', () => {
+    const n = box();
+    draw(n, 'line', { xLabel: 'Year', yLabel: 'Value', series: [{ name: 'x', color: 'red', points: [[2013, 1e17], [2022, 1e17 + 8]] }] });
+    expect(n.querySelector('svg')).not.toBeNull();
+  });
+
   it('line charts label both axes', () => {
     const n = box();
     draw(n, 'line', { xLabel: 'Year', yLabel: 'Percent', series: [{ name: 'US', color: 'red', points: [[2013, 35], [2022, 36]] }] });

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import Home from './pages/Home.jsx';
 import Findings from './pages/Findings.jsx';
 import Methodology from './pages/Methodology.jsx';
@@ -24,7 +25,9 @@ function ScrollManager() {
   useLayoutEffect(() => {
     if (lastPath.current === pathname) return;   // only the hash changed: let the browser scroll smoothly
     lastPath.current = pathname;
-    const el = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    let id = '';
+    try { id = decodeURIComponent(hash.slice(1)); } catch { /* malformed #%… in the URL */ }
+    const el = id && document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'instant' });
     else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, hash]);
@@ -36,6 +39,7 @@ export default function App() {
     <>
       <ScrollManager />
       <Header />
+      <ErrorBoundary>
       <Routes>
         {PAGES.map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
         {/* old static-site URLs */}
@@ -43,6 +47,7 @@ export default function App() {
         {PAGES.slice(1).map(([path]) => <Route key={path + '.html'} path={path + '.html'} element={<Navigate to={path} replace />} />)}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </ErrorBoundary>
     </>
   );
 }

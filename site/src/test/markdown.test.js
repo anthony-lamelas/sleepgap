@@ -14,6 +14,11 @@ describe('markdown-lite', () => {
     expect(md('[bad](javascript:alert(1))')).not.toContain('<a ');
   });
 
+  it('does not crash on a table made only of separator lines', () => {
+    expect(() => md('|---|---|')).not.toThrow();
+    expect(md('|---|---|')).not.toContain('<table');
+  });
+
   it('renders lists and tables', () => {
     expect(md('- one\n- two')).toBe('<ul><li>one</li><li>two</li></ul>');
     expect(md('1. first\n2. second')).toBe('<ol><li>first</li><li>second</li></ol>');
