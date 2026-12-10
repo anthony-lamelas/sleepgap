@@ -325,8 +325,15 @@ html[data-theme="dark"] .chat-page { --card: color-mix(in srgb, var(--band-bg) 8
 
 /* conversation */
 .chat-page.is-started { min-height: calc(100svh - 50px); display: flex; flex-direction: column; }
-.chat-thread { flex: 1; width: var(--col); margin: 0 auto; padding: 18px 0 30px; }
-.chat-thread-top { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.chat-thread { flex: 1; width: var(--col); margin: 0 auto; padding: 8px 0 30px; }
+/* claude.ai-style: header and "New chat" stay put while the conversation scrolls under them */
+html.chat-route { scroll-padding-top: calc(var(--hdr, 50px) + 60px); }
+html.chat-route .site-header { position: sticky; top: 0; z-index: 20; }
+.chat-thread-top {
+  display: flex; justify-content: flex-end; margin-bottom: 10px;
+  position: sticky; top: var(--hdr, 50px); z-index: 6; padding: 10px 0 14px;
+  background: linear-gradient(to bottom, var(--band-bg) 70%, transparent);
+}
 .chat-new {
   display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; color: var(--band-muted);
   background: none; border: 1px solid var(--band-rule); border-radius: 999px; padding: 6px 12px 6px 9px; cursor: pointer;
