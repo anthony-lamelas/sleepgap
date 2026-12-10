@@ -6,7 +6,7 @@ heading, its text, and each chart's title, subtitle, axis titles, legend and lab
 Needs: `npm run build` in site/, and `pip install playwright` (uses system Chrome).
 Usage: python scripts/build_site_guide.py
 """
-import functools, http.server, os, sys, threading
+import functools, http.server, os, re, sys, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -73,7 +73,8 @@ def main():
             parts += lines
         b.close()
     srv.shutdown()
-    open(OUT, "w").write("\n".join(parts) + "\n")
+    text = re.sub(r"<[^>]*>", "", "\n".join(parts))   # no markup from third-party bill titles
+    open(OUT, "w").write(text + "\n")
     print(f"wrote {OUT}: {sum(len(x) for x in parts):,} chars")
 
 
