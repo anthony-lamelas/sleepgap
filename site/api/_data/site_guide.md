@@ -35,9 +35,9 @@ Black workers’ short sleep rose about the same in both kinds of states. Resear
 - 04States that pass labor laws differ in many other ways. We can’t rule all of them out.
 [SECTION] 06 · red and blue
 # Worker sleep got worse fastest in redder states.
-[CHART] "Each dot is a state" (dashed line = overall trend · correlation r = +0.52) | axis titles: Republican share of the 2020 presidential vote (%) / Change in worker short sleep, 2013–14 to 2018–22 (pts) | legend: Blue, Purple, Red | labels: MA, MN, WA, SC, CT, NV, RI, MI, MD, GA, NY, VT, OK, OR, AL, AK, MT, DE, DC, IL, NM, UT, FL, NE, OH, KY, IN, NJ, AZ, CA
-How a state votes doesn’t predict how much its people sleep overall. It does predict which way worker sleep moved: South Dakota (+6.9), Tennessee (+6.4) and Kansas (+5.4) got worse, while Massachusetts (−1.6) improved.
-Blue = under 45% Republican in 2020, Purple = 45–55%, Red = over 55%.
+[CHART] "Each dot is a state" (dashed line = overall trend · correlation r = +0.52) | axis titles: Republican share of the 2024 presidential vote (%) / Change in worker short sleep, 2013–14 to 2018–22 (pts) | legend: Blue, Purple, Red | labels: MA, MN, WA, SC, CT, NV, RI, MI, MD, GA, NY, VT, OK, OR, AL, AK, MT, DE, DC, IL, NM, UT, FL, NE, OH, KY, IN, NJ, AZ, CA
+How a state votes barely predicts how much its people sleep overall. It does predict which way worker sleep moved: South Dakota (+6.9), Tennessee (+6.4) and Kansas (+5.4) got worse, while Massachusetts (−1.6) improved.
+Republican share of the two-party vote in 2024 (MIT Election Lab). Blue = under 45%, Purple = 45–55%, Red = over 55%. Using 2020 instead gives the same link (r = +0.52). Elsewhere on this site, Blue, Purple and Red use the 2020 vote.
 [SECTION] 07 · statehouses
 # Blue states treat sleep as a work issue. Red states treat it as a clock issue.
 [CHART] "Sleep bills, per 10,000 bills introduced" (1,104 state bills about sleep, 2011–2023) | axis titles: Type of sleep bill / Bills per 10,000 introduced | legend: Blue states, Purple states, Red states | labels: Work hours, Daylight saving, Infant safe sleep, Sleep health, School start times, Sleeping in public
@@ -63,7 +63,7 @@ Four datasets, a few careful comparisons, and some honest limits.
 [ROW] Sleep | CDC’s Behavioral Risk Factor Surveillance System (BRFSS), a yearly phone survey of U.S. adults | 2013, 2014, 2016, 2018, 2020, 2022
 [ROW] State bills | LegiScan bill datasets for 767 legislative sessions in all 50 states and DC | 2011–2023
 [ROW] Labor laws | Start dates coded by hand from KFF, A Better Balance and NCSL; minimum wages from Vaghul & Zipperer | 2013–2022
-[ROW] Politics | MIT Election Data and Science Lab presidential returns | 2020
+[ROW] Politics | MIT Election Data and Science Lab presidential returns | 2020, 2024
 # 2.64 million adults
 # 1.27 million bills
 # 50 states + DC
@@ -93,7 +93,7 @@ Keyword rules scanned 1.27 million bill titles and summaries and found 1,104 bil
 Sort every law by topic
 18 states tag their bills by subject. We trained a text classifier on 27,512 tagged bills and used it to label all 261,372 enacted bills. On states it had never seen, it was right 65% of the time.
 Add politics
-States are Blue (under 45% Republican in 2020), Purple (45–55%) or Red (over 55%).
+States are Blue (under 45% Republican in 2020), Purple (45–55%) or Red (over 55%). The state-by-state chart in Findings uses the 2024 vote instead; the result is the same.
 ## What it can’t tell us
 - Cause and effect. We see laws and sleep move together, not that one causes the other.
 - Sleep is self-reported, as one number per person. We know nothing about sleep quality or timing.
@@ -109,7 +109,7 @@ The data and research behind every number on this site.
 - Centers for Disease Control and Prevention. (2013–2022). Behavioral Risk Factor Surveillance System survey data [Data set]. U.S. Department of Health and Human Services. cdc.gov/brfsssleep hours and demographics, 2.64 million adults
 - LegiScan. (2024). State legislative datasets, 2011–2023 [Data set]. legiscan.com/datasets1.27 million bills, 767 sessions; subject tags for 18 states
 - Vaghul, K., & Zipperer, B. (2016). Historical state and sub-state minimum wage data (Version 1.4.0) [Data set]. Washington Center for Equitable Growth. github.com/benzipperer/historicalminwagestate minimum wages
-- MIT Election Data and Science Lab. (2017). U.S. President 1976–2020 [Data set]. Harvard Dataverse. doi.org/10.7910/DVN/42MVDX2020 Republican vote share
+- MIT Election Data and Science Lab. (2017). U.S. President 1976–2024 (Version 2025-11-20) [Data set]. Harvard Dataverse. doi.org/10.7910/DVN/42MVDX2020 and 2024 Republican vote share
 - KFF. (n.d.). Status of state Medicaid expansion decisions. kff.orgMedicaid expansion dates
 - A Better Balance. (n.d.). Overview of paid sick time laws in the United States and Comparative chart of paid family and medical leave laws in the United States. abetterbalance.orgpaid sick and family leave start dates
 - National Conference of State Legislatures. (n.d.). Right-to-work states. ncsl.orgright-to-work laws

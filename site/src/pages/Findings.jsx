@@ -104,8 +104,8 @@ export default function Findings() {
             <p className="kicker">06 · red and blue</p>
             <p className="statement">Worker sleep got worse <Hl>fastest in redder states.</Hl></p>
             <ChartBlock title="Each dot is a state" subId="r-note" sub={`dashed line = overall trend · correlation r = +${C.politicsR.toFixed(2)}`} kind="scatter" options={C.politics} id="c-politics" />
-            <p className="f-note">How a state votes doesn’t predict how much its people sleep overall. It does predict which way worker sleep moved: South Dakota (+6.9), Tennessee (+6.4) and Kansas (+5.4) got worse, while Massachusetts (−1.6) improved.</p>
-            <p className="f-small">Blue = under 45% Republican in 2020, Purple = 45–55%, Red = over 55%.</p>
+            <p className="f-note">How a state votes barely predicts how much its people sleep overall. It does predict which way worker sleep moved: South Dakota (+6.9), Tennessee (+6.4) and Kansas (+5.4) got worse, while Massachusetts (−1.6) improved.</p>
+            <p className="f-small">Republican share of the two-party vote in 2024 (MIT Election Lab). Blue = under 45%, Purple = 45–55%, Red = over 55%. Using 2020 instead gives the same link (r = +0.52). Elsewhere on this site, Blue, Purple and Red use the 2020 vote.</p>
           </div>
         </Play>
 
