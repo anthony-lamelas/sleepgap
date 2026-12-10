@@ -276,5 +276,24 @@ class Tools(unittest.TestCase):
         self.assertTrue({"get_sleep_rates", "search_bills", "make_chart", "define"} <= names)
 
 
+class SiteGuide(unittest.TestCase):
+    """The chat knows what the pages say; regenerate with scripts/build_site_guide.py if this fails."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_prompt_includes_guide(self):
+        self.assertTrue(chat.SITE_GUIDE)
+        self.assertIn("SITE GUIDE", chat.SYSTEM)
+        for page in ("PAGE: Home", "PAGE: Findings", "PAGE: Methodology", "PAGE: Sources"):
+            self.assertIn(page, chat.SITE_GUIDE)
+
+    def test_every_findings_chart_is_in_guide(self):
+        import re
+        src = (self.ROOT / "site/src/pages/Findings.jsx").read_text()
+        titles = re.findall(r'<ChartBlock title="([^"]+)"', src)
+        self.assertGreaterEqual(len(titles), 9)
+        for t in titles:
+            self.assertIn(f'[CHART] "{t}"', chat.SITE_GUIDE, f"site guide is stale: {t}")
+
+
 if __name__ == "__main__":
     unittest.main()
