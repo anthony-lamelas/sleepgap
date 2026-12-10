@@ -57,8 +57,8 @@ export const exception = {
 
 // 06 politics
 const pts = D.scatter.map(p => ({
-  x: p.rep, y: p.change, short: p.state, color: LEAN[D.lean[p.state]] || 'var(--c-mid)',
-  tip: `<b>${p.state}</b> · ${D.lean[p.state]}<br>Republican share 2020: ${p.rep}%<br>Change in worker short sleep: ${p.change > 0 ? '+' : ''}${p.change} pts<br>Protections in 2022: ${p.labor22} of 4`,
+  x: p.rep24, y: p.change, short: p.state, color: LEAN[p.lean24] || 'var(--c-mid)',
+  tip: `<b>${p.state}</b> · ${p.lean24}<br>Republican share 2024: ${p.rep24}%<br>Change in worker short sleep: ${p.change > 0 ? '+' : ''}${p.change} pts<br>Protections in 2022: ${p.labor22} of 4`,
 }));
 export function correlation(xs, ys) {
   const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
@@ -69,7 +69,7 @@ export function correlation(xs, ys) {
 export const politicsR = correlation(pts.map(p => p.x), pts.map(p => p.y));
 export const politics = {
   points: pts, fit: true, signed: true, xSuffix: '%', height: 440,
-  xLabel: 'Republican share of the 2020 presidential vote (%)', yLabel: 'Change in worker short sleep, 2013–14 to 2018–22 (pts)',
+  xLabel: 'Republican share of the 2024 presidential vote (%)', yLabel: 'Change in worker short sleep, 2013–14 to 2018–22 (pts)',
   legendItems: [{ name: 'Blue', color: LEAN.Blue }, { name: 'Purple', color: LEAN.Purple }, { name: 'Red', color: LEAN.Red }],
 };
 

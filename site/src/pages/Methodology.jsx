@@ -52,7 +52,7 @@ export default function Methodology() {
               <div className="table-row" role="row">
                 <div className="table-cell" role="cell">Politics</div>
                 <div className="table-cell" role="cell"><a href="https://doi.org/10.7910/DVN/42MVDX" target="_blank" rel="noopener noreferrer">MIT Election Data and Science Lab</a> presidential returns</div>
-                <div className="table-cell" role="cell">2020</div>
+                <div className="table-cell" role="cell">2020, 2024</div>
               </div>
             </div>
             <div className="display-lines">
@@ -85,7 +85,7 @@ export default function Methodology() {
               <li className="fade-up"><div><p className="step-title">Run a check group</p><p className="step-body">Retirees mostly don’t work, so labor laws shouldn’t change their sleep. A big link for retirees would hint at something other than work (<Link to="/glossary#placebo-test">placebo test</Link>).</p></div></li>
               <li className="fade-up"><div><p className="step-title">Find the sleep bills</p><p className="step-body">Keyword rules scanned 1.27 million bill titles and summaries and found 1,104 bills about sleep in six types. We hand-checked the 133 that passed, leaving 101 unique laws.</p></div></li>
               <li className="fade-up"><div><p className="step-title">Sort every law by topic</p><p className="step-body">18 states tag their bills by subject. We trained a <Link to="/glossary#classifier">text classifier</Link> on 27,512 tagged bills and used it to label all 261,372 enacted bills. On states it had never seen, it was right 65% of the time.</p></div></li>
-              <li className="fade-up"><div><p className="step-title">Add politics</p><p className="step-body">States are Blue (under 45% Republican in 2020), Purple (45–55%) or Red (over 55%).</p></div></li>
+              <li className="fade-up"><div><p className="step-title">Add politics</p><p className="step-body">States are Blue (under 45% Republican in 2020), Purple (45–55%) or Red (over 55%). The state-by-state chart in Findings uses the 2024 vote instead; the result is the same.</p></div></li>
             </ol>
           </div>
         </section>
