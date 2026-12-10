@@ -67,8 +67,8 @@ export default function Findings() {
           <div className="col-paper">
             <p className="kicker">03 · who</p>
             <p className="statement">The link is strongest for workers with <Hl>the least cushion.</Hl></p>
-            <ChartBlock title="Change in short sleep for each added protection, by type of worker" sub="wage workers only · dots = estimate, lines = 95% range" kind="dots" options={C.who} id="c-who" />
-            <p className="f-note">Uninsured, Hispanic, lower-income and non-college workers show the biggest links. Black workers (orange) are the exception.</p>
+            <ChartBlock title="Change in short sleep for each added protection, by type of worker" sub="wage workers only · dots = estimate, lines = 95% range · white = average of all wage workers (−0.89)" kind="dots" options={C.who} id="c-who" />
+            <p className="f-note">On average, each added protection goes with <strong>0.89 points</strong> less short sleep among wage workers (the white dot). Uninsured (−2.3) and Hispanic (−1.6) workers sit well left of that; most other groups are close to it. Black workers (orange) are the exception: their range crosses 0, so we can’t tell their link apart from none.</p>
           </div>
         </Play>
 
@@ -120,7 +120,7 @@ export default function Findings() {
               <ChartBlock title="Work-hour laws actually passed" sub="101 hand-checked sleep laws" kind="bars" options={C.workdir} id="c-workdir" />
               <ChartBlock title="Daylight saving bills each year" sub="all states" kind="bars" options={C.dst} id="c-dst" />
             </div>
-            <p className="f-note">Most daylight saving laws say “permanent daylight time, if Congress allows.” Sleep doctors (the AASM) recommend permanent <em>standard</em> time instead.</p>
+            <p className="f-note">Most daylight saving laws say “permanent daylight time, if Congress allows.” Sleep doctors (the <a href="https://doi.org/10.5664/jcsm.8780" target="_blank" rel="noopener noreferrer">AASM</a>) recommend permanent <em>standard</em> time instead.</p>
             <p className="kicker" style={{ marginTop: 40 }}>a few real examples</p>
             <ul className="bill-list" id="bill-examples">
               {C.billExamples.map(b => (
